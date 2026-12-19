@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14284b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Fiches d'intervention</title>
+<style>
+:root{--navy:#14284b;--amber:#f5a300;--bg:#f2f4f8;--card:#fff;--line:#d9dee8;--ok:#1b8a4b;--ko:#c62828;--mut:#667085;--txt:#17202e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet,.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:16px;padding-bottom:96px}
+.top{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:4px solid var(--amber);position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:18px;line-height:1.25}
+.top .sub{font-size:12.5px;opacity:.8;margin-top:2px}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .back{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;font-size:20px;width:40px;height:40px;flex:none}
+.wrap{padding:12px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12.5px;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--txt)}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;font:inherit;color:inherit}
+.item .n{font-weight:700}
+.item .m{font-size:12.5px;color:var(--mut);margin-top:2px}
+.bar{height:8px;background:#e6eaf2;border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--amber)}
+.bar.full i{background:var(--ok)}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:2px 9px;font-weight:700;margin-left:4px;white-space:nowrap}
+.pill.ok{background:#e3f5ea;color:var(--ok)}
+.pill.ko{background:#fde7e7;color:var(--ko)}
+.pill.gr{background:#eceff5;color:var(--mut)}
+.btn{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;background:var(--navy);color:#fff}
+.btn.am{background:var(--amber);color:#1b1500}
+.btn.gh{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.rd{background:#fff;color:var(--ko);border:1px solid #f0b9b9}
+.btn.sm{padding:9px 12px;font-size:14px}
+.btn.blk{width:100%}
+.btns{display:grid;gap:8px;margin-top:10px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.dock .btn{flex:1;padding:13px 6px}
+.dev{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px;font:inherit;color:inherit}
+.dev .no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.dev .t{flex:1;min-width:0}
+.dev .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .t small{color:var(--mut)}
+.chk{margin-top:8px}
+.chk .lb{font-size:14px;font-weight:600;margin-bottom:5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 6px;font:inherit;font-weight:700;color:var(--mut)}
+.seg button.on.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg button.on.ko{background:var(--ko);border-color:var(--ko);color:#fff}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff7e0;border:1px solid #f2d27a;border-radius:12px;padding:11px 12px;margin-top:10px;font-weight:600}
+.tog button{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 16px;font:inherit;font-weight:700;color:var(--mut)}
+.tog button.on{background:var(--amber);border-color:var(--amber);color:#1b1500}
+.prow{display:grid;grid-template-columns:1fr 70px 40px;gap:8px;margin-top:8px}
+.prow button,.xbtn{border:1px solid #f0b9b9;background:#fff;color:var(--ko);border-radius:10px;font:inherit;font-weight:700}
+.er{border:1px dashed var(--line);border-radius:12px;padding:10px;margin-top:10px;background:#fafbfd}
+.er .top2{display:grid;grid-template-columns:1fr 40px;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+table.s{width:100%;border-collapse:collapse;font-size:13.5px}
+table.s td,table.s th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
+table.s td.r,table.s th.r{text-align:right}
+.hint{font-size:13px;color:var(--mut);margin:6px 2px}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+.pvbar{display:flex;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.pvbar .btn{flex:1}
+.sheets{padding:8px;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+/* ---------- feuilles A4 ---------- */
+.sheet{background:#fff;width:210mm;min-height:297mm;padding:10mm;box-shadow:0 2px 12px rgba(0,0,0,.18);color:#1a2233;font-size:9pt;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+.sheet .hd{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;font-size:7.5pt;line-height:1.45;color:#3a4558;padding-bottom:6px;min-height:4mm}
+.sheet .hd div:nth-child(2){text-align:center}
+.sheet .hd div:nth-child(3){text-align:right}
+.sheet .rule{height:3px;background:#14284b;border-radius:2px;position:relative;margin-bottom:9px}
+.sheet .rule:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:#f5a300;border-radius:2px}
+.sheet .brand{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 8px;gap:10px}
+.sheet .brand .nm{font-size:15pt;font-weight:800;color:#14284b;letter-spacing:.4px;line-height:1}
+.sheet .brand .nm i{display:block;font-style:normal;font-size:7.5pt;font-weight:400;color:#5b667a;letter-spacing:0;margin-top:3px}
+.sheet .brand .ch{text-align:right;font-size:8pt;color:#3a4558;line-height:1.5}
+.sheet .brand .ch b{color:#14284b}
+.sheet .tt{background:#14284b;color:#fff;border-radius:7px;text-align:center;padding:7px 10px 6px;border-bottom:3px solid #f5a300}
+.sheet .tt h2{margin:0;font-size:14pt;letter-spacing:1.5px;text-transform:uppercase}
+.sheet .tt div{font-size:8pt;opacity:.92;margin-top:2px}
+.sheet .ig{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;border:1px solid #c9d2e3;border-radius:7px;overflow:hidden}
+.sheet .ig>div{padding:4px 9px 5px;border-bottom:1px solid #e3e8f2;min-height:10mm}
+.sheet .ig>div:nth-child(even){border-left:1px solid #e3e8f2}
+.sheet .ig>div.w{grid-column:1/3;border-left:0}
+.sheet .ig>div.lst{border-bottom:0}
+.sheet .ig small{display:block;font-size:6.5pt;text-transform:uppercase;letter-spacing:.6px;color:#6a7589;margin-bottom:1px}
+.sheet .ig b{font-size:9.5pt;color:#14284b}
+.sheet .ig span{font-size:9pt}
+.sheet .gt{margin:10px 0 3px;font-size:8.5pt;font-weight:700;color:#14284b;text-transform:uppercase;letter-spacing:.5px}
+.sheet table.dv{margin-top:6px;table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;border:1px solid #c9d2e3;border-radius:7px;overflow:hidden}
+.sheet table.dv th{background:#14284b;color:#fff;padding:5px 1px;font-size:6.8pt;line-height:1.2;font-weight:700;border-right:1px solid #2b4170}
+.sheet table.dv th:last-child{border-right:0}
+.sheet table.dv td{padding:3px 2px;font-size:8pt;text-align:center;overflow-wrap:anywhere;height:8mm;vertical-align:middle;border-top:1px solid #e3e8f2;border-right:1px solid #eef1f7}
+.sheet table.dv td:last-child{border-right:0}
+.sheet table.dv tbody tr:nth-child(even) td{background:#f5f8fd}
+.sheet table.dv td.l{text-align:left;padding-left:4px}
+.sheet table.dv td.n{font-weight:700;color:#14284b}
+.sheet table.dv td small{display:block;color:#5b667a;font-size:6.5pt}
+.sheet table.dv td .dl{display:block;font-size:7pt;line-height:1.3}
+.sheet table.dv td b.sn{font-family:"Courier New",monospace;font-size:8pt;letter-spacing:.3px}
+.sheet thead{display:table-header-group}
+.sheet tr{page-break-inside:avoid;break-inside:avoid}
+.sheet .okm{color:#1b8a4b;font-weight:700;font-size:10pt}
+.sheet .kom{color:#c62828;font-weight:700;font-size:10pt}
+.sheet .nc{color:#a3acbb}
+.sheet .yes,.sheet .no{display:inline-block;min-width:9mm;padding:1px 0;border-radius:9px;font-size:7pt;font-weight:700}
+.sheet .yes{background:#e3f5ea;color:#1b8a4b}
+.sheet .no{background:#eef1f6;color:#8590a3}
+.sheet .bilan{margin-top:10px;display:grid;gap:7px}
+.sheet .bilan div{border:1px solid #d6dcea;border-top:3px solid #14284b;border-radius:6px;padding:5px 6px 6px;text-align:center;font-size:7.5pt;color:#4a5567;background:#fbfcfe}
+.sheet .bilan b{display:block;font-size:14pt;color:#14284b;line-height:1.2}
+.sheet .leg{font-size:7pt;margin-top:7px;color:#5b667a}
+.sheet .gen{margin-top:8px;border:1px solid #c9d2e3;border-left:3px solid #f5a300;border-radius:5px;padding:5px 8px;min-height:12mm;font-size:8.5pt}
+.sheet .txt{margin-top:10px;font-size:9pt;line-height:1.55}
+.sheet .sp{flex:1}
+.sheet .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:12px;page-break-inside:avoid;break-inside:avoid}
+.sheet .sig>div{border:1px solid #c9d2e3;border-radius:7px;height:36mm;display:flex;flex-direction:column;overflow:hidden}
+.sheet .sig .h{background:#eef2f9;padding:4px 8px;font-size:8.5pt;font-weight:700;color:#14284b;border-bottom:1px solid #c9d2e3}
+.sheet .sig .h small{display:block;font-weight:400;color:#5b667a;font-size:7pt}
+.sheet .sig .f{margin-top:auto;text-align:center;font-style:italic;font-size:7pt;color:#8590a3;padding:3px;border-top:1px dashed #c9d2e3}
+.sheet .ft{margin-top:10px;padding-top:5px;border-top:1px solid #c9d2e3;display:flex;justify-content:space-between;gap:8px;font-size:6.8pt;color:#5b667a}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.sheet .two>div{border:1px solid #c9d2e3;border-radius:7px;padding:5px 8px;font-size:8pt;line-height:1.5}
+.sheet .two small{display:block;text-transform:uppercase;letter-spacing:.6px;font-size:6.5pt;color:#6a7589;font-weight:700}
+.sheet .two b{color:#14284b;font-size:9pt}
+.sheet table.bl{margin-top:10px;table-layout:fixed;border-collapse:separate;border-spacing:0;width:100%;border:1px solid #c9d2e3;border-radius:7px;overflow:hidden}
+.sheet table.bl th{background:#14284b;color:#fff;padding:5px 4px;font-size:7.5pt;text-align:left}
+.sheet table.bl td{padding:5px 5px;border-top:1px solid #e3e8f2;font-size:8.5pt;vertical-align:top}
+.sheet table.bl td.c{text-align:center}
+.sheet table.bl tbody tr:nth-child(even) td{background:#f5f8fd}
+
+.ov{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sh{background:#fff;width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sh h2{margin:0 0 6px;font-size:18px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.tbtn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;font-size:12.5px;font-weight:700;color:var(--txt);display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.2;text-align:center}
+.tbtn i{font-style:normal;font-size:26px}
+.tbtn.on{border-color:var(--amber);background:#fff7e0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:8px 13px;font:inherit;font-size:14px;font-weight:600;color:var(--mut)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#1b1500}
+input.oth{margin-top:6px;padding:8px 10px;font-size:14px}
+.ac{border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fff}
+.ac.on{border-color:var(--amber);background:#fffaf0}
+.ach{width:100%;text-align:left;background:none;border:0;padding:12px;font:inherit;font-weight:600;color:var(--txt);display:flex;gap:10px;align-items:center}
+.ach .bx{flex:none;width:24px;height:24px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:15px;color:#1b1500;background:#fff}
+.ac.on .bx{background:var(--amber);border-color:var(--amber)}
+.adt{padding:0 12px 12px;margin-top:-4px}
+.tic{font-size:22px;margin-right:6px}
+.sheet .dc{border:1px solid #c9d2e3;border-radius:7px;margin-top:6px;overflow:hidden;page-break-inside:avoid;break-inside:avoid}
+.sheet .dc .dh{background:#14284b;color:#fff;padding:4px 8px;font-size:8pt;display:flex;justify-content:space-between;gap:8px}
+.sheet .dc .sn{font-family:"Courier New",monospace}
+.sheet .ckg{display:grid;grid-template-columns:repeat(4,1fr)}
+.sheet .ck{padding:3px 6px;border-top:1px solid #e3e8f2;border-right:1px solid #eef1f7;font-size:7.5pt;display:flex;justify-content:space-between;gap:4px;align-items:center}
+.sheet .dd{padding:4px 8px;border-top:1px solid #e3e8f2;font-size:8pt;display:flex;flex-wrap:wrap;gap:2px 14px}
+.sheet .dd .dl{font-size:8pt}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hb{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:14px 8px;font:inherit;font-weight:700;font-size:14px;line-height:1.25}
+.hb i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.inrow{display:flex;gap:8px}.inrow input{flex:1;min-width:0}
+.scanb{flex:none;width:52px;border:0;border-radius:10px;background:var(--amber);font-size:22px}
+.mono{font-family:"Courier New",monospace}
+.tl{display:block;width:100%;text-align:left;background:#fafbfd;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:8px 10px;margin-top:8px;font:inherit;color:inherit}
+.tl .td small{color:var(--mut)}.tl .tb{font-size:13.5px;margin-top:4px}
+.card.hist{background:#fff7e0;border-color:#f2d27a}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fl{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:#fafbfd}
+.flf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.br{display:grid;grid-template-columns:38% 1fr auto;gap:8px;align-items:center;font-size:13.5px;margin-top:7px}
+.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bb{height:10px;background:#e6eaf2;border-radius:6px;overflow:hidden}.bb i{display:block;height:100%;background:var(--amber)}
+.sheet table.fa td.r,.sheet table.fa th.r{text-align:right}
+.sheet table.fa td.r{text-align:right}.sheet table.fa tr.cat td{background:#e9eef8;color:#14284b;font-size:8pt}
+.sheet table.fa tr.sub td{font-size:8pt;color:#4a5567;background:#fafbfe}
+.sheet table.tot{margin:10px 0 0 auto;width:62mm;border-collapse:collapse;font-size:9pt}
+.sheet table.tot td{padding:4px 8px;border-bottom:1px solid #e3e8f2}.sheet table.tot td:last-child{text-align:right;white-space:nowrap}
+.sheet table.tot tr.g td{background:#14284b;color:#fff;font-weight:800;border-bottom:3px solid #f5a300}
+@media print{
+  @page{size:A4;margin:10mm 10mm 12mm;@bottom-right{content:"Page " counter(page) " / " counter(pages);font:7pt Arial,sans-serif;color:#8590a3}}
+  html,body{background:#fff}
+  body{padding:0}
+  .noprint{display:none!important}
+  .sheets{padding:0;display:block}
+  .sheet{zoom:1!important;box-shadow:none;width:auto;min-height:268mm;padding:0;page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ================= Données de départ ================= */
+const KEY='netiopt_fiches_v2',OLDKEY='vp_maintenance_v1';
+const DEFSET={entreprise:'NETIOPT SARL',activite:'Maintenance, Réseaux & Services Informatiques',adresse:'IMM 9 RUE RIYAD APPT N 5 HASSAN, RABAT',tel:'0682392157',email:'contact@netiopt.com',ice:'003897815000018',if:'71937022',tp:'25115978',rib:'',technicien:''};
+
+/* ---- aides pour définir les modèles ---- */
+const CK=(k,label,short,ko,stat)=>({k,label,short:short||label,ko:ko||'Anomalie',stat:stat||''});
+const DT=(k,label,type,opts,u)=>({k,label,type:type||'text',opts:opts||[],u:u||''});
+const AC=(k,label,o)=>Object.assign({k,label,short:label,stat:'',bl:'',det:[]},o||{});
+const TP=(id,ic,name,o)=>Object.assign({id,ic,name,locLabel:'Emplacement',locShort:'Empl.',model:'',bl:'Maintenance et entretien — '+name,fields:[],checks:[],toggles:[],acts:[]},o);
+const dRam=()=>[DT('cap','Capacité','choice',['2 Go','4 Go','8 Go','16 Go','32 Go','64 Go']),DT('ddr','Type','choice',['DDR3','DDR3L','DDR4','DDR5'])];
+const dDsk=()=>[DT('cap','Capacité','choice',['120 Go','128 Go','240 Go','256 Go','480 Go','512 Go','1 To','2 To','4 To']),DT('typ','Type','choice',['HDD','SSD SATA','SSD NVMe'])];
+
+function pcActs(lap){
+ const a=[
+  AC('net','Nettoyage (dépoussiérage)',{short:'Nettoyage'}),
+  AC('nsys','Nettoyage du système (fichiers temporaires, optimisation)',{short:'Nettoyage système'}),
+  AC('fmt','Formatage',{stat:'formatages'}),
+  AC('sys','Installation du système',{short:'Système',det:[DT('os','Système','choice',['Windows 7','Windows 10','Windows 11','Linux'])],bl:"Installation et configuration du système d'exploitation"}),
+  AC('drv','Installation des pilotes',{short:'Pilotes'}),
+  AC('upd','Mises à jour du système',{short:'MàJ'}),
+  AC('ramc','Changement de RAM',{short:'RAM changée',det:dRam(),stat:'RAM changées',bl:'Fourniture et pose de mémoire RAM (remplacement)'}),
+  AC('rama','Ajout de RAM',{short:'RAM ajoutée',det:dRam(),stat:'extensions RAM',bl:'Fourniture et pose de mémoire RAM (extension)'}),
+  AC('dskc','Changement du disque',{short:'Disque changé',det:dDsk(),stat:'disques changés',bl:'Fourniture et pose de disque de stockage (remplacement)'}),
+  AC('dska',"Ajout d'un disque",{short:'Disque ajouté',det:dDsk(),bl:'Fourniture et pose de disque de stockage (extension)'})
+ ];
+ if(lap){
+  a.push(AC('chg','Changement du chargeur',{short:'Chargeur',bl:"Fourniture d'un chargeur pour ordinateur portable"}));
+  a.push(AC('bat','Changement de la batterie',{short:'Batterie',bl:"Fourniture et pose d'une batterie pour ordinateur portable"}));
+  a.push(AC('ecr',"Changement de l'écran",{short:'Écran',bl:"Fourniture et pose d'un écran pour ordinateur portable"}));
+  a.push(AC('clav','Changement du clavier',{short:'Clavier',bl:"Fourniture et pose d'un clavier pour ordinateur portable"}));
+ }else{
+  a.push(AC('alim',"Changement du bloc d'alimentation",{short:'Bloc alim.',det:[DT('w','Puissance','choice',['300 W','400 W','450 W','500 W','600 W','650 W','750 W'])],bl:"Fourniture et pose d'un bloc d'alimentation"}));
+  a.push(AC('cg','Changement de la carte graphique',{short:'Carte graphique',bl:"Fourniture et pose d'une carte graphique"}));
+ }
+ a.push(AC('cm','Changement de la carte mère',{short:'Carte mère',bl:"Fourniture et pose d'une carte mère"}));
+ a.push(AC('vent','Changement du ventilateur / pâte thermique',{short:'Ventilo / pâte'}));
+ a.push(AC('off',"Installation d'Office",{short:'Office',det:[DT('v','Version','choice',['Office 2010','Office 2013','Office 2016','Office 2019','Office 2021','Microsoft 365','LibreOffice','WPS Office'])],bl:'Installation de la suite bureautique'}));
+ a.push(AC('av',"Installation d'un antivirus",{short:'Antivirus',det:[DT('m','Marque','choice',['Kaspersky','ESET','Bitdefender','Avast','Avira','Norton','McAfee','Windows Defender'])],bl:"Installation d'un antivirus"}));
+ a.push(AC('virus','Suppression de virus / malwares',{short:'Désinfection'}));
+ a.push(AC('bak','Sauvegarde / récupération de données',{short:'Données'}));
+ a.push(AC('cfg','Configuration réseau / internet / Wi-Fi',{short:'Config. réseau'}));
+ a.push(AC('log','Installation de logiciels (autres)',{short:'Logiciels',det:[DT('n','Lesquels','text')]}));
+ return a;
+}
+function pcChecks(lap){
+ const c=[CK('dem','Démarrage / système','Système'),CK('maj','Mises à jour','MàJ','En retard'),CK('av','Antivirus à jour','Antivir.','Non à jour'),CK('disk','État du disque','Disque','Anomalie','disques à remplacer'),CK('res','Réseau / internet','Réseau')];
+ if(lap){c.push(CK('bat','Batterie','Batterie','À remplacer'));c.push(CK('ecr','Écran / clavier','Écran/Clav.'))}
+ return c;
+}
+function prtActs(cop,jet){
+ const a=[
+  AC('net','Nettoyage général',{short:'Nettoyage'}),
+  AC('toner','Changement du toner / cartouche',{short:'Toner',det:[DT('col','Couleur','choice',['Noir','Cyan','Magenta','Jaune','Toutes'])],stat:'toners changés',bl:'Fourniture et pose de toner / cartouche'}),
+  AC('dev','Changement du développeur',{short:'Développeur',stat:'développeurs changés',bl:'Fourniture et pose de développeur'}),
+  AC('drum','Changement du drum (tambour)',{short:'Drum',bl:'Fourniture et pose de drum (tambour)'}),
+  AC('four','Changement du four (fuser)',{short:'Four',bl:"Fourniture et pose d'unité de fusion (four)"}),
+  AC('film','Changement du film du four',{short:'Film',bl:'Fourniture et pose de film de fusion'}),
+  AC('pick',"Changement du pickup (rouleaux d'entraînement)",{short:'Pickup',bl:"Fourniture et pose de rouleaux d'entraînement (pickup)"}),
+  AC('rp','Changement du rouleau de pression',{short:'Rouleau pression',bl:'Fourniture et pose de rouleau de pression'}),
+  AC('lame','Changement de la lame de nettoyage',{short:'Lame',bl:'Fourniture et pose de lame de nettoyage'}),
+  AC('bac','Changement du bac de récupération (toner usagé)',{short:'Bac récup.',bl:'Fourniture et pose de bac de récupération'}),
+  AC('cour','Changement de la courroie de transfert',{short:'Courroie',bl:'Fourniture et pose de courroie de transfert'}),
+  AC('cm','Changement de la carte mère / formatter',{short:'Carte mère',bl:"Fourniture et pose d'une carte électronique"}),
+  AC('alim',"Changement du bloc d'alimentation",{short:'Alimentation',bl:"Fourniture et pose d'un bloc d'alimentation"})
+ ];
+ if(jet){a.splice(1,0,AC('tete',"Nettoyage / changement de la tête d'impression",{short:"Tête d'impression"}))}
+ if(cop){
+  a.push(AC('lamp',"Changement de la lampe d'exposition",{short:'Lampe',bl:"Fourniture et pose d'une lampe d'exposition"}));
+  a.push(AC('vit','Changement de la vitre',{short:'Vitre',bl:"Fourniture et pose d'une vitre"}));
+  a.push(AC('adf','Changement des rouleaux du chargeur (ADF)',{short:'ADF',bl:'Fourniture et pose de rouleaux du chargeur de documents (ADF)'}));
+  a.push(AC('chr','Changement du rouleau chargeur (charge roller)',{short:'Charge roller',bl:'Fourniture et pose de rouleau chargeur'}));
+  a.push(AC('cal',"Calibrage / réglage de la qualité d'impression",{short:'Calibrage'}));
+ }
+ a.push(AC('fw','Mise à jour du firmware',{short:'Firmware'}));
+ a.push(AC('drv','Installation du pilote',{short:'Pilote'}));
+ a.push(AC('cfg','Configuration réseau (IP / Wi-Fi / scan vers e-mail)',{short:'Config. réseau'}));
+ a.push(AC('rst','Remise à zéro du compteur / kit de maintenance',{short:'Reset compteur'}));
+ return a;
+}
+const netBase=()=>[
+ AC('net','Nettoyage',{short:'Nettoyage'}),
+ AC('cfg','Configuration',{short:'Config.'}),
+ AC('fw','Mise à jour du firmware',{short:'Firmware'}),
+ AC('rst','Réinitialisation (reset usine)',{short:'Reset'}),
+ AC('alim',"Changement de l'alimentation / adaptateur",{short:'Alimentation',bl:"Fourniture d'un adaptateur secteur"}),
+ AC('cab','Changement du câble de brassage',{short:'Câble',det:[DT('l','Longueur','choice',['0,5 m','1 m','2 m','3 m','5 m'])],bl:'Fourniture de câble de brassage RJ45'})
+];
+
+function presetTemplates(){return [
+ TP('pc','🖥️','Ordinateur',{locLabel:'Poste / utilisateur',locShort:'Poste',bl:'Maintenance et mise à niveau du parc informatique',
+  fields:[{k:'ram',label:'RAM',type:'text',col:false,short:'RAM'},{k:'stock',label:'Stockage',type:'text',col:false,short:'Stockage'}],
+  checks:pcChecks(false),acts:pcActs(false)}),
+ TP('lap','💻','Ordinateur portable',{locLabel:'Utilisateur',locShort:'Util.',bl:'Maintenance et mise à niveau des ordinateurs portables',
+  fields:[{k:'ram',label:'RAM',type:'text',col:false,short:'RAM'},{k:'stock',label:'Stockage',type:'text',col:false,short:'Stockage'}],
+  checks:pcChecks(true),acts:pcActs(true)}),
+ TP('imp','🖨️','Imprimante',{locLabel:'Bureau / service',locShort:'Bureau',bl:'Réparation, entretien et maintenance des imprimantes',
+  fields:[{k:'compteur',label:'Compteur (pages)',type:'number',col:true,short:'Compteur'}],
+  checks:[CK('papier','Alimentation / chemin papier','Papier'),CK('rouleaux',"Rouleaux d'entraînement",'Rouleaux','À remplacer','rouleaux à remplacer'),CK('impr',"Unité d'impression",'Impress.'),CK('toner','Toner / cartouche','Toner','À remplacer','toners à remplacer'),CK('conn','Connexion (USB / réseau)','Connex.'),CK('test',"Test d'impression",'Test','Échec')],
+  toggles:[{k:'piece',label:'Pièce de rechange posée',short:'Pièce posée',stat:'interventions avec pièce',bl:''}],
+  acts:prtActs(false,false)}),
+ TP('cop','📠','Photocopieur',{locLabel:'Bureau / service',locShort:'Bureau',bl:'Entretien et maintenance des photocopieurs',
+  fields:[{k:'compteur',label:'Compteur (pages)',type:'number',col:true,short:'Compteur'}],
+  checks:[CK('papier','Alimentation / chemin papier','Papier'),CK('impr',"Unité d'impression / tambour",'Impress.'),CK('scan','Numérisation / vitre','Scan'),CK('adf','Chargeur de documents (ADF)','ADF'),CK('toner','Toner','Toner','À remplacer','toners à remplacer'),CK('conn','Connexion (réseau)','Connex.'),CK('test','Copie test','Test','Échec')],
+  acts:prtActs(true,false)}),
+ TP('scan','🧾','Scanner',{locLabel:'Bureau / service',locShort:'Bureau',bl:'Entretien et maintenance des scanners',
+  checks:[CK('vitre','Vitre / capteur','Vitre'),CK('adf','Chargeur de documents (ADF)','ADF'),CK('conn','Connexion (USB / réseau)','Connex.'),CK('test','Test de numérisation','Test','Échec')],
+  acts:[AC('net','Nettoyage (vitre, rouleaux)',{short:'Nettoyage'}),AC('pick','Changement des rouleaux / pickup',{short:'Pickup',bl:'Fourniture et pose de rouleaux (pickup) pour scanner'}),AC('lamp','Changement de la lampe',{short:'Lampe',bl:"Fourniture et pose d'une lampe de scanner"}),AC('vit','Changement de la vitre',{short:'Vitre',bl:"Fourniture et pose d'une vitre de scanner"}),AC('cab','Changement du câble USB / alimentation',{short:'Câble',bl:'Fourniture de câble pour scanner'}),AC('alim',"Changement du bloc d'alimentation",{short:'Alimentation',bl:"Fourniture d'un bloc d'alimentation"}),AC('cal','Étalonnage',{short:'Étalonnage'}),AC('drv','Installation du pilote / logiciel',{short:'Pilote'}),AC('cfg','Configuration réseau / scan vers dossier',{short:'Config.'})]}),
+ TP('ecr','🖵','Écran',{locLabel:'Poste / bureau',locShort:'Poste',bl:'Maintenance et dépannage des écrans',
+  fields:[{k:'taille',label:'Taille (pouces)',type:'text',col:false,short:'Taille'}],
+  checks:[CK('aff','Affichage','Affich.'),CK('pix','Pixels morts / taches','Pixels'),CK('lum','Luminosité / rétroéclairage','Lumin.'),CK('cab','Câble vidéo','Câble','Défectueux'),CK('alim','Alimentation','Alim.')],
+  acts:[AC('net','Nettoyage',{short:'Nettoyage'}),AC('cab','Changement du câble vidéo',{short:'Câble',det:[DT('t','Type','choice',['HDMI','VGA','DisplayPort','DVI'])],bl:'Fourniture de câble vidéo'}),AC('alim',"Changement du bloc d'alimentation",{short:'Alimentation',bl:"Fourniture d'un bloc d'alimentation pour écran"}),AC('rep','Réparation (rétroéclairage / carte)',{short:'Réparation'}),AC('dal','Changement de la dalle',{short:'Dalle',bl:"Fourniture et pose d'une dalle d'écran"}),AC('reg','Réglage / calibrage',{short:'Réglage'})]}),
+ TP('vp','📽️','Vidéoprojecteur',{locLabel:'Salle / classe',locShort:'Salle',model:'Epson EB-X49',bl:'Entretien et maintenance préventive des dispositifs de vidéoprojection',
+  fields:[{k:'lampH',label:'Heures lampe',type:'number',col:true,short:'Lampe (h)'}],
+  checks:[CK('vp','Vidéoprojecteur','VP'),CK('lampe','Lampe','Lampe','À remplacer','lampes à remplacer'),CK('hdmi','Câble HDMI','HDMI','Défectueux'),CK('alim','Alimentation électrique','Alim.'),CK('fix','Fixation au plafond','Fixat.'),CK('tele','Télécommande / piles','Télécom.'),CK('dongle','Dongle Wi-Fi','Dongle')],
+  toggles:[{k:'hdmiRemp',label:'Câble HDMI remplacé par un neuf',short:'HDMI remplacé',stat:'câbles HDMI remplacés',bl:"Fourniture et pose d'un câble HDMI 2.0 Premium High Speed (remplacement du câble défectueux)"}],
+  acts:[AC('filt','Nettoyage du filtre / optique',{short:'Nettoyage'}),AC('lamp','Changement de la lampe',{short:'Lampe',bl:"Fourniture et pose d'une lampe de vidéoprojecteur"}),AC('vent','Changement du ventilateur',{short:'Ventilateur'}),AC('fix','Changement / réglage de la fixation',{short:'Fixation',bl:"Fourniture et pose d'un support de fixation"}),AC('vga','Changement du câble VGA',{short:'Câble VGA',bl:'Fourniture de câble VGA'}),AC('tel','Changement de la télécommande / piles',{short:'Télécommande'})]}),
+ TP('sw','🔀','Switch',{locLabel:'Emplacement (baie / local)',locShort:'Empl.',bl:'Maintenance des switchs réseau',
+  fields:[{k:'ports',label:'Nombre de ports',type:'text',col:false,short:'Ports'},{k:'ip',label:'Adresse IP',type:'text',col:false,short:'IP'}],
+  checks:[CK('alim','Alimentation','Alim.'),CK('led','Ports / voyants (LED)','Ports'),CK('liaison','Liaison / débit','Débit'),CK('poe','PoE','PoE'),CK('vent','Ventilation / température','Ventil.'),CK('conf','Configuration','Config.','À revoir')],
+  acts:netBase().concat([AC('vlan','Configuration des VLAN',{short:'VLAN'}),AC('sfp','Changement de module SFP',{short:'SFP',bl:'Fourniture et pose de module SFP'}),AC('eti','Étiquetage des ports',{short:'Étiquetage'})])}),
+ TP('rt','📡','Routeur',{locLabel:'Emplacement',locShort:'Empl.',bl:'Maintenance des routeurs',
+  fields:[{k:'ip',label:'Adresse IP',type:'text',col:false,short:'IP'}],
+  checks:[CK('alim','Alimentation','Alim.'),CK('wan','WAN / internet','WAN'),CK('lan','LAN','LAN'),CK('wifi','Wi-Fi','Wi-Fi'),CK('conf','Configuration','Config.','À revoir')],
+  acts:netBase().concat([AC('wifi','Configuration du Wi-Fi (SSID / mot de passe)',{short:'Wi-Fi'}),AC('vpn','Configuration VPN / pare-feu',{short:'VPN / FW'}),AC('ant',"Changement de l'antenne",{short:'Antenne',bl:"Fourniture d'une antenne"})])}),
+ TP('ap','📶',"Point d'accès Wi-Fi",{locLabel:'Emplacement',locShort:'Empl.',bl:"Installation et maintenance des points d'accès Wi-Fi",
+  fields:[{k:'ip',label:'Adresse IP',type:'text',col:false,short:'IP'}],
+  checks:[CK('alim','Alimentation / PoE','Alim.'),CK('wifi','Signal Wi-Fi','Signal'),CK('liaison','Liaison / débit','Débit'),CK('conf','Configuration','Config.','À revoir')],
+  acts:netBase().concat([AC('fix','Installation / fixation',{short:'Fixation',bl:"Installation et fixation d'un point d'accès"}),AC('wifi','Configuration du Wi-Fi (SSID / canal / puissance)',{short:'Wi-Fi'}),AC('poe','Changement de l\'injecteur PoE',{short:'Injecteur PoE',bl:"Fourniture d'un injecteur PoE"})])}),
+ TP('cab','🔌','Câblage réseau',{locLabel:'Liaison (de → à)',locShort:'Liaison',bl:'Installation et maintenance du câblage réseau',
+  fields:[{k:'cat',label:'Catégorie',type:'text',col:false,short:'Cat.'},{k:'len',label:'Longueur (m)',type:'number',col:false,short:'Long.'}],
+  checks:[CK('cont','Continuité','Contin.'),CK('deb','Débit / certification','Débit'),CK('rj','Sertissage RJ45','RJ45'),CK('prise','Prise murale','Prise')],
+  acts:[AC('tir','Tirage / passage de câble',{short:'Tirage',det:[DT('cat','Catégorie','choice',['Cat5e','Cat6','Cat6a','Cat7']),DT('m','Longueur (m)','num',null,'m')],bl:'Fourniture et pose de câble réseau'}),AC('ser','Sertissage RJ45',{short:'Sertissage',det:[DT('n','Nombre','num',null,'')],bl:'Sertissage de connecteurs RJ45'}),AC('pri','Pose de prise murale RJ45',{short:'Prise murale',det:[DT('n','Nombre','num',null,'')],bl:'Fourniture et pose de prise murale RJ45'}),AC('gou','Pose de goulotte / chemin de câbles',{short:'Goulotte',det:[DT('m','Longueur (m)','num',null,'m')],bl:'Fourniture et pose de goulotte'}),AC('pan','Pose de panneau de brassage / baie',{short:'Brassage',bl:'Fourniture et pose de panneau de brassage'}),AC('chg','Changement du câble défectueux',{short:'Câble changé',det:[DT('m','Longueur (m)','num',null,'m')],bl:'Fourniture et pose de câble réseau (remplacement)'}),AC('tst','Test / certification de la liaison',{short:'Test'}),AC('eti','Étiquetage',{short:'Étiquetage'})]}),
+ TP('ond','🔋','Onduleur',{locLabel:'Emplacement',locShort:'Empl.',bl:'Maintenance des onduleurs',
+  fields:[{k:'va',label:'Puissance (VA)',type:'text',col:false,short:'VA'}],
+  checks:[CK('bat','Batterie','Batterie','À remplacer','batteries à remplacer'),CK('charge','Charge / sortie','Charge'),CK('alim','Alimentation','Alim.'),CK('alarme','Alarme / voyants','Alarme')],
+  acts:[AC('net','Nettoyage',{short:'Nettoyage'}),AC('bat','Changement de batterie(s)',{short:'Batterie',det:[DT('t','Type','choice',['12V 7Ah','12V 9Ah','12V 12Ah']),DT('n','Nombre','num',null,'')],stat:'batteries changées',bl:"Fourniture et pose de batterie(s) d'onduleur"}),AC('aut',"Test d'autonomie",{short:'Autonomie'}),AC('rem','Remplacement de l\'onduleur',{short:'Remplacé',bl:"Fourniture d'un onduleur"}),AC('cfg','Réglage / configuration',{short:'Réglage'})]}),
+ TP('srv','🗄️','Serveur',{locLabel:'Emplacement',locShort:'Empl.',bl:'Maintenance des serveurs',
+  fields:[{k:'ip',label:'Adresse IP',type:'text',col:false,short:'IP'}],
+  checks:[CK('alim','Alimentation','Alim.'),CK('disk','Disques / RAID','Disques'),CK('temp','Température / ventilation','Temp.'),CK('res','Réseau','Réseau'),CK('bak','Sauvegardes','Sauveg.','À revoir')],
+  acts:pcActs(false).filter(a=>!['cg','log'].includes(a.k)).concat([AC('raid','Configuration / reconstruction RAID',{short:'RAID'}),AC('rol','Installation de rôles / services',{short:'Rôles'})])}),
+ TP('cam','📹','Caméra / DVR',{locLabel:'Emplacement',locShort:'Empl.',bl:'Installation et maintenance de la vidéosurveillance',
+  checks:[CK('img','Image / vision nocturne','Image'),CK('alim','Alimentation','Alim.'),CK('cab','Câble / liaison','Câble'),CK('enr','Enregistrement','Enreg.')],
+  acts:[AC('net','Nettoyage (objectif, boîtier)',{short:'Nettoyage'}),AC('cam','Changement de la caméra',{short:'Caméra',bl:'Fourniture et pose de caméra de surveillance'}),AC('cab','Changement du câble',{short:'Câble',bl:'Fourniture et pose de câble'}),AC('alim',"Changement de l'alimentation",{short:'Alimentation',bl:"Fourniture d'une alimentation"}),AC('dd','Changement du disque du DVR / NVR',{short:'Disque DVR',det:dDsk(),bl:'Fourniture et pose de disque de vidéosurveillance'}),AC('cfg','Configuration (réseau / accès à distance)',{short:'Config.'}),AC('ori','Réglage de l\'orientation',{short:'Orientation'})]}),
+ TP('res','🌐','Équipement réseau',{locLabel:'Emplacement',locShort:'Empl.',bl:'Maintenance du réseau informatique',
+  fields:[{k:'ip',label:'Adresse IP',type:'text',col:false,short:'IP'}],
+  checks:[CK('cab','Câblage','Câblage'),CK('alim','Alimentation','Alim.'),CK('liaison','Liaison / débit','Débit'),CK('wifi','Wi-Fi','Wi-Fi'),CK('conf','Configuration','Config.','À revoir')],
+  acts:netBase()}),
+ TP('aut','🧰','Autre équipement',{bl:'Maintenance et entretien des équipements',
+  checks:[CK('etat','État général','État'),CK('fonc','Fonctionnement','Fonct.'),CK('net','Nettoyage','Nettoy.')],
+  acts:[AC('net','Nettoyage',{short:'Nettoyage'}),AC('rep','Réparation',{short:'Réparation'}),AC('rem','Remplacement de pièce',{short:'Pièce',bl:'Fourniture et pose de pièce de rechange'}),AC('cfg','Configuration / paramétrage',{short:'Config.'})]})
+];}
+
+const FBS=[
+['07620G','Bni Oukil Centre','Primaire','Bni Oukil',18],['07370K','Ecole Bradia Centre','Primaire','Bradia',13],
+['27107N','Ecole Lebradia El Jadida','Primaire','Bradia',12],['27756U','Ecole Abo Hanifa Annooman','Primaire','Dar Ould Zidouh',12],
+['28994P','Ecole Primaire Bilal Ibn Rabah','Primaire','Fquih Ben Salah (Mun.)',11],['07328P','Ibnou Rochd','Primaire','Fquih Ben Salah (Mun.)',6],
+['18736P','Naziha','Primaire','Fquih Ben Salah (Mun.)',12],['07335X','Ouled Sidi Chenane 1','Primaire','Fquih Ben Salah (Mun.)',10],
+['07583S','Ecole Lagrine','Primaire','Fquih Ben Salah (Mun.)',8],['07573F','Ouled Rguia Centre','Primaire','Hel Merbaa',14],
+['07369J','Ecole Fquih Ben Salah Elgharbia','Primaire','Krifate',12],['27251V','Ecole Zineb Ennafzaouia','Primaire','Krifate',12],
+['07350N','Essafa','Primaire','Ouled Ayad (Mun.)',10],['27533B','Ecole Mohamed Aabed Al Jabri','Primaire','Ouled Zmam',11],
+['07689G','Collège Abdelmalek Essaadi','Collège','Ouled Zmam',26],['07366F','Ngar','Primaire','Sidi Aissa Ben Ali',10],
+['07435F','Krazza Centre','Primaire','Sidi Hammadi',16],['07441M','Lahbabis Centre','Primaire','Sidi Hammadi',7],
+['18741V','Ecole Maamel Souk Sebt','Primaire','Souk Sebt Ouled Nemma (Mun.)',9],['27758W','Ecole Almotanabbi','Primaire','Souk Sebt Ouled Nemma (Mun.)',12],
+['27608H','Lycée Collégial Errazi','Collège','Souk Sebt Ouled Nemma (Mun.)',14],['07322H','Ecole Al Irfane','Primaire','Souk Sebt Ouled Nemma (Mun.)',14],
+['07365E','Ouled Bouazza','Primaire','Ouled Bourahmoun',16]];
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function newSite(code,name,type,ville,exp){return {id:uid(),code:code||'',name:name||'',type:type||'',ville:ville||'',expected:exp||0,date:'',technicien:'',note:'',devices:[]}}
+function fbsMission(){return {id:'fbs',name:'Vidéoprojecteurs — DP Fquih Ben Salah',client:'Direction Provinciale de Fquih Ben Salah',ref:'',
+  objet:'Maintenance préventive et corrective du dispositif de vidéoprojection des salles de classe des établissements scolaires relevant de la Direction Provinciale de Fquih Ben Salah, dans le cadre du programme des Écoles et Collèges Pionniers.',
+  lieu:'Fquih Ben Salah',technicien:'',tplDefault:'vp',siteType:'Cycle',siteVille:'Commune',signClient:"Le Directeur de l'établissement",
+  hdrL:"Royaume du Maroc\nMinistère de l'Éducation Nationale\nDirection Provinciale de Fquih Ben Salah",
+  hdrC:"المملكة المغربية\nوزارة التربية الوطنية\nالمديرية الإقليمية بالفقيه بن صالح",
+  hdrR:"Programme des Écoles\net Collèges Pionniers",blNum:'',blDate:'',
+  sites:FBS.map(s=>newSite(s[0],s[1],s[2],s[3],s[4]))}}
+function freshState(){return {v:2,settings:Object.assign({},DEFSET),templates:presetTemplates(),missions:[fbsMission()]}}
+
+/* ================= Stockage ================= */
+let S;
+function migrateOld(){
+  let o;try{o=JSON.parse(localStorage.getItem(OLDKEY))}catch(e){return null}
+  if(!o||!o.schools)return null;
+  const s=freshState();Object.assign(s.settings,o.settings||{});
+  if(String(s.settings.email).toLowerCase()==='aymanben0707@gmail.com')s.settings.email='contact@netiopt.com';
+  const m=s.missions[0];m.ref=(o.settings&&o.settings.bc)||'';
+  m.technicien=(o.settings&&o.settings.technicien)||'';
+  o.schools.forEach(os=>{
+    let t=m.sites.find(x=>x.code===os.id);
+    if(!t){t=newSite(os.id,os.name,os.cycle,os.commune,os.expected);m.sites.push(t)}
+    t.name=os.name||t.name;t.expected=os.expected||0;t.date=os.date||'';t.technicien=os.technicien||'';t.note=os.note||'';
+    t.devices=(os.devices||[]).map(d=>{
+      const c={};['vp','lampe','hdmi','alim','fix','tele','dongle'].forEach(k=>c[k]=d[k]||'');
+      return {id:uid(),tpl:'vp',loc:d.salle||'',model:d.model||'',serial:d.serial||'',f:{lampH:d.lampH||''},c,t:{hdmiRemp:!!d.hdmiRemp},pieces:[],obs:d.obs||''};
+    });
+  });
+  return s;
+}
+function load(){
+  try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+  if(!S||!S.missions){S=migrateOld()||freshState();}
+  S.settings=Object.assign({},DEFSET,S.settings||{});
+  normalize();
+  save();
+}
+function normalize(){
+  S.settings=Object.assign({},DEFSET,S.settings||{});
+  if(!S.templates||!S.templates.length)S.templates=presetTemplates();
+  const P=presetTemplates(),seen=S.tplSeen||[];
+  P.forEach(p=>{
+    const t=S.templates.find(x=>x.id===p.id);
+    if(!t){if(!seen.includes(p.id))S.templates.push(p);return}
+    if(t.acts===undefined){
+      t.acts=JSON.parse(JSON.stringify(p.acts||[]));
+      if(t.id==='pc'&&!S.missions.some(m=>m.sites.some(x=>x.devices.some(d=>d.tpl==='pc'&&d.c&&d.c.net))))t.checks=(t.checks||[]).filter(c=>c.k!=='net');
+    }
+    if(!t.ic)t.ic=p.ic;
+  });
+  S.tplSeen=[...new Set(seen.concat(P.map(p=>p.id)))];
+  S.templates.forEach(t=>{t.fields=t.fields||[];t.checks=t.checks||[];t.toggles=t.toggles||[];t.acts=t.acts||[];t.acts.forEach(a=>{a.det=a.det||[]})});
+  S.missions.forEach(m=>m.sites.forEach(x=>x.devices.forEach(d=>{d.a=d.a||{};d.f=d.f||{};d.c=d.c||{};d.t=d.t||{};d.pieces=d.pieces||[]})));
+  S.v=3;
+}
+let warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;alert("Impossible d'enregistrer (stockage plein ou bloqué). Faites une sauvegarde.")}}}
+
+/* ================= Utilitaires ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=s=>esc(s).replace(/\n/g,'<br>');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+const mission=id=>S.missions.find(m=>m.id===id);
+const site=(m,id)=>m.sites.find(s=>s.id===id);
+const tplOf=id=>S.templates.find(t=>t.id===id)||S.templates[0];
+const nrm=(m)=>m.sites.reduce((a,s)=>a+s.devices.length,0);
+const exp=(m)=>m.sites.reduce((a,s)=>a+(s.expected||0),0);
+function anomalies(d){const t=tplOf(d.tpl);return t.checks.filter(c=>d.c&&d.c[c.k]==='ko').length}
+function unchecked(d){const t=tplOf(d.tpl);return t.checks.filter(c=>!(d.c&&d.c[c.k])).length}
+function newDevice(tplId,prev){const t=tplOf(tplId);return {id:uid(),tpl:t.id,loc:'',model:(prev&&prev.model)||t.model||'',serial:'',f:{},c:{},t:{},a:{},pieces:[],obs:''}}
+function dl(name,content,type){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'export';
+
+/* ================= Navigation ================= */
+let V={name:'home'};const stack=[];
+function go(v){stack.push(V);V=v;history.pushState({},'');render();window.scrollTo(0,0)}
+function back(){if(stack.length)history.back()}
+window.addEventListener('popstate',()=>{if(stack.length){V=stack.pop();render()}else history.pushState({},'')});
+history.replaceState({},'');history.pushState({},'');
+const M=()=>mission(V.mid),ST=()=>site(M(),V.sid),DV=()=>ST().devices[V.di];
+
+/* ================= Vues ================= */
+function render(){
+  const a=$('app');
+  const f={home:homeV,mission:missionV,site:siteV,device:deviceV,settings:settingsV,templates:templatesV,tpl:tplV,preview:previewV,search:searchV,dash:dashV,fin:finV}[V.name];
+  a.innerHTML=f();
+  if(V.name==='mission')renderSites();
+  if(V.name==='search')renderSearch();
+}
+function topbar(title,sub,withBack){return `<div class="top noprint"><div class="row">${withBack?'<button class="back" data-act="back" aria-label="Retour">←</button>':''}<div><h1>${title}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div></div></div>`}
+function bar(n,e){const p=e?Math.min(100,Math.round(n/e*100)):(n?100:0);return `<div class="bar ${p>=100?'full':''}"><i style="width:${p}%"></i></div>`}
+
+function homeV(){
+  const ms=S.missions.map(m=>{const n=nrm(m),e=exp(m);
+    return `<button class="item" data-act="open-mission" data-id="${esc(m.id)}"><div class="n">${esc(m.name)}</div>
+    <div class="m">${esc(m.client)}${m.ref?' · '+esc(m.ref):''}</div>
+    <div class="m">${m.sites.length} site(s) · ${n}${e?' / '+e:''} appareils</div>${bar(n,e)}</button>`}).join('');
+  return topbar("Fiches d'intervention",esc(S.settings.entreprise),false)+
+  `<div class="wrap noprint"><div class="hgrid"><button class="hb" data-act="go-search"><i>🔍</i>Recherche par N° de série</button><button class="hb" data-act="go-dash"><i>📊</i>Tableau de bord</button></div>${ms||'<div class="empty">Aucune mission.<br>Appuyez sur « + Mission ».</div>'}</div>
+  <div class="dock noprint"><button class="btn gh" data-act="settings">Réglages</button><button class="btn gh" data-act="templates">Modèles</button><button class="btn am" data-act="add-mission">+ Mission</button></div>`;
+}
+
+function missionV(){
+  const m=M(),n=nrm(m),e=exp(m);
+  const tplOpts=S.templates.map(t=>`<option value="${esc(t.id)}" ${t.id===m.tplDefault?'selected':''}>${esc(t.name)}</option>`).join('');
+  const inp=(l,k,ph)=>`<label>${l}</label><input data-b="m.${k}" value="${esc(m[k])}" ${ph?`placeholder="${esc(ph)}"`:''}>`;
+  const ta=(l,k,ph)=>`<label>${l}</label><textarea data-b="m.${k}" ${ph?`placeholder="${esc(ph)}"`:''}>${esc(m[k])}</textarea>`;
+  return topbar(esc(m.name),n+(e?' / '+e:'')+' appareils · '+m.sites.length+' sites',true)+
+  `<div class="wrap noprint">
+   <details><summary>Infos de la mission</summary>
+    ${inp('Nom de la mission','name')}${inp('Client / Maître d\'ouvrage','client')}
+    <div class="grid2"><div>${inp('N° bon de commande / réf.','ref','…/EXP/2026')}</div><div>${inp('Lieu d\'exécution','lieu')}</div></div>
+    ${ta('Objet de la prestation','objet')}
+    ${inp('Technicien (par défaut)','technicien')}
+    <label>Modèle d'appareil par défaut</label><select data-b="m.tplDefault">${tplOpts}</select>
+    <div class="grid2"><div>${inp('Mot pour « Type » du site','siteType','Cycle / Service')}</div><div>${inp('Mot pour « Ville »','siteVille','Commune / Ville')}</div></div>
+    ${inp('Libellé signature du client','signClient')}
+    <b style="display:block;margin-top:14px">En-tête des documents (optionnel)</b>
+    ${ta('Colonne gauche','hdrL')}${ta('Colonne centre','hdrC')}${ta('Colonne droite','hdrR')}
+    <b style="display:block;margin-top:14px">Bon de livraison</b>
+    <div class="grid2"><div>${inp('N° BL','blNum')}</div><div><label>Date BL</label><input type="date" data-b="m.blDate" value="${esc(m.blDate)}"></div></div>
+   </details>
+   <div class="card"><h3>Documents</h3>
+    <div class="btns">
+     <button class="btn am" data-act="doc" data-kind="fiche-all">Toutes les fiches A4</button>
+     <button class="btn" data-act="doc" data-kind="pv-all">Tous les PV de réception</button>
+     <button class="btn" data-act="doc" data-kind="bl">Bon de livraison</button>
+     <button class="btn" data-act="fin">💰 Frais &amp; Facture${finBadge(m)}</button>
+     <button class="btn gh" data-act="xlsx">Exporter Excel (.xlsx)</button>
+     <button class="btn gh" data-act="csv">Exporter CSV</button></div></div>
+   <input id="q" type="search" placeholder="Rechercher un site…" style="margin-bottom:10px">
+   <div id="list"></div>
+   <div class="card"><div class="btns" style="margin-top:0">
+     <button class="btn gh sm" data-act="dup-mission">Dupliquer la mission (sans appareils)</button>
+     <button class="btn rd sm" data-act="del-mission">Supprimer la mission</button></div></div>
+  </div>
+  <div class="dock noprint"><button class="btn am" data-act="add-site">+ Site</button></div>`;
+}
+function renderSites(){
+  const m=M(),q=($('q')?$('q').value:'').toLowerCase().trim();
+  const L=m.sites.filter(s=>!q||(s.name+' '+s.code+' '+s.ville).toLowerCase().includes(q));
+  $('list').innerHTML=L.length?L.map(s=>{
+    const n=s.devices.length,e=s.expected||0,an=s.devices.filter(d=>anomalies(d)>0).length;
+    return `<button class="item" data-act="open-site" data-id="${esc(s.id)}"><div class="n">${esc(s.name||'(sans nom)')} <span class="pill ${e&&n>=e?'ok':'gr'}">${n}${e?'/'+e:''}</span>${an?`<span class="pill ko">${an} anomalie${an>1?'s':''}</span>`:''}</div>
+    <div class="m">${[s.code,s.ville,s.type].filter(Boolean).map(esc).join(' · ')}</div>${bar(n,e)}</button>`}).join(''):'<div class="empty">Aucun site.</div>';
+}
+document.addEventListener('input',e=>{if(e.target.id==='q'&&V.name==='mission')renderSites()});
+
+function siteV(){
+  const m=M(),s=ST(),n=s.devices.length,e=s.expected||0;
+  const devs=s.devices.map((d,i)=>{
+    const t=tplOf(d.tpl),a=anomalies(d),u=unchecked(d);
+    return `<button class="dev" data-act="open-dev" data-i="${i}"><div class="no">${i+1}</div>
+     <div class="t"><b>${esc(d.loc||t.locShort||'Emplacement ?')} · ${esc(d.serial||'N° série ?')}</b><small>${t.ic||''} ${esc(t.name)}${d.model?' · '+esc(d.model):''}${doneActs(d,t)?' · '+doneActs(d,t)+' interv.':''}</small></div>
+     ${a?`<span class="pill ko">${a} ✗</span>`:u?`<span class="pill gr">${u} à voir</span>`:'<span class="pill ok">✓ OK</span>'}</button>`}).join('');
+  return topbar(esc(s.name||'Site'),[s.code,n+(e?' / '+e:'')+' appareils'].filter(Boolean).map(esc).join(' · '),true)+
+  `<div class="wrap noprint">
+   <div class="card"><div class="grid2"><div><label>Date d'intervention</label><input type="date" data-b="s.date" value="${esc(s.date)}"></div>
+   <div><label>Technicien</label><input data-b="s.technicien" placeholder="${esc(m.technicien||S.settings.technicien||'Nom')}" value="${esc(s.technicien)}"></div></div></div>
+   <details><summary>Infos du site (modifier)</summary>
+    <label>Nom</label><input data-b="s.name" value="${esc(s.name)}">
+    <div class="grid2"><div><label>Code</label><input data-b="s.code" value="${esc(s.code)}"></div><div><label>Appareils prévus</label><input type="number" inputmode="numeric" data-num="1" data-b="s.expected" value="${esc(s.expected)}"></div></div>
+    <div class="grid2"><div><label>${esc(m.siteVille||'Ville')}</label><input data-b="s.ville" value="${esc(s.ville)}"></div><div><label>${esc(m.siteType||'Type')}</label><input data-b="s.type" value="${esc(s.type)}"></div></div>
+    <button class="btn rd sm" style="margin-top:12px" data-act="del-site">Supprimer ce site</button></details>
+   ${devs||'<div class="empty">Aucun appareil enregistré.<br>Appuyez sur « + Appareil ».</div>'}
+   <label>Observations générales</label><textarea data-b="s.note" placeholder="Ex : coupures d'électricité, salle fermée…">${esc(s.note)}</textarea>
+  </div>
+  <div class="dock noprint"><button class="btn gh" data-act="doc" data-kind="fiche">Fiche A4</button><button class="btn gh" data-act="doc" data-kind="pv">PV</button><button class="btn am" data-act="add-dev">+ Appareil</button></div>`;
+}
+
+function segH(d,c){const v=d.c[c.k];
+  return `<div class="chk"><div class="lb">${esc(c.label)}</div><div class="seg">
+   <button class="${v==='ok'?'on ok':''}" data-act="set" data-k="${esc(c.k)}" data-v="ok">✓ OK</button>
+   <button class="${v==='ko'?'on ko':''}" data-act="set" data-k="${esc(c.k)}" data-v="ko">✗ ${esc(c.ko||'Anomalie')}</button></div></div>`}
+function deviceV(){
+  const s=ST(),d=DV(),t=tplOf(d.tpl);
+  d.f=d.f||{};d.c=d.c||{};d.t=d.t||{};d.a=d.a||{};d.pieces=d.pieces||[];
+  const tplOpts=S.templates.map(x=>`<option value="${esc(x.id)}" ${x.id===d.tpl?'selected':''}>${esc((x.ic||'')+' '+x.name)}</option>`).join('');
+  const fields=t.fields.map(f=>`<label>${esc(f.label)}</label><input ${f.type==='number'?'type="number" inputmode="decimal"':''} data-b="d.f.${esc(f.k)}" value="${esc(d.f[f.k])}">`).join('');
+  const pcs=d.pieces.map((p,i)=>`<div class="prow"><input data-b="d.pieces.${i}.n" placeholder="Pièce (ex : câble HDMI, rouleau…)" value="${esc(p.n)}"><input type="number" inputmode="numeric" data-num="1" data-b="d.pieces.${i}.q" value="${esc(p.q)}"><button data-act="del-piece" data-i="${i}">✕</button></div>`).join('');
+  return topbar('Appareil n° '+(V.di+1),esc(s.name),true)+
+  `<div class="wrap noprint">
+   <div class="card"><label>Type d'appareil</label><select data-chg="tpl">${tplOpts}</select>
+    <label>${esc(t.locLabel||'Emplacement')}</label><input data-b="d.loc" value="${esc(d.loc)}">
+    <div class="grid2"><div><label>Modèle</label><input data-b="d.model" value="${esc(d.model)}"></div>
+    <div><label>N° de série</label><div class="inrow"><input data-b="d.serial" autocapitalize="characters" value="${esc(d.serial)}"><button class="scanb" data-act="scan" data-t="d.serial" aria-label="Scanner">📷</button></div></div></div>
+    ${fields}</div>
+   ${histH(d)}${actsH(d,t)}
+   <div class="card">
+    ${t.checks.length?'<button class="btn gh blk sm" data-act="all-ok">Tout mettre sur ✓ OK</button>':''}
+    ${t.checks.map(c=>segH(d,c)).join('')}
+    ${t.toggles.map(g=>`<div class="tog"><span>${esc(g.label)}</span><button class="${d.t[g.k]?'on':''}" data-act="tog" data-k="${esc(g.k)}">${d.t[g.k]?'OUI':'NON'}</button></div>`).join('')}
+    <label>Pièces remplacées / fournies</label>${pcs}
+    <button class="btn gh sm" style="margin-top:8px" data-act="add-piece">+ Pièce</button>
+    <label>Observations</label><textarea data-b="d.obs" placeholder="Anomalies, remarques…">${esc(d.obs)}</textarea></div>
+   <button class="btn rd sm" data-act="del-dev">Supprimer cet appareil</button>
+  </div>
+  <div class="dock noprint"><button class="btn gh" data-act="back">Terminer</button><button class="btn am" data-act="save-next">Suivant +</button></div>`;
+}
+
+function chipsH(path,opts,val){return `<div class="chips">${opts.map(o=>`<button class="chip ${val===o?'on':''}" data-act="chip" data-b="${path}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><input class="oth" data-b="${path}" placeholder="Autre…" value="${opts.includes(val)?'':esc(val)}">`}
+function detH(d,a,x){const key=a.k+'_'+x.k,path='d.f.'+key,val=d.f[key]==null?'':d.f[key];
+  let h=`<label>${esc(x.label)}${x.u&&x.type==='num'?' ('+esc(x.u)+')':''}</label>`;
+  if(x.type==='choice')h+=chipsH(path,x.opts||[],String(val));
+  else h+=`<input ${x.type==='num'?'type="number" inputmode="decimal"':''} data-b="${path}" value="${esc(val)}">`;
+  return h}
+function actsH(d,t){
+  if(!t.acts||!t.acts.length)return '';
+  const n=t.acts.filter(a=>d.a[a.k]).length;
+  return `<div class="card"><h3>Interventions effectuées${n?` <span class="pill ok">${n}</span>`:''}</h3>
+  ${t.acts.map(a=>{const on=!!d.a[a.k];return `<div class="ac ${on?'on':''}"><button class="ach" data-act="tog-a" data-k="${esc(a.k)}"><span class="bx">${on?'✓':''}</span><span>${esc(a.label)}</span></button>${on&&a.det&&a.det.length?`<div class="adt">${a.det.map(x=>detH(d,a,x)).join('')}</div>`:''}</div>`}).join('')}</div>`}
+function doneActs(d,t){return (t.acts||[]).filter(a=>d.a&&d.a[a.k]).length}
+function detStr(d,a){return (a.det||[]).map(x=>{const v=d.f?d.f[a.k+'_'+x.k]:'';return v===''||v==null?'':(x.type==='num'&&x.u?v+' '+x.u:v)}).filter(Boolean).join(' · ')}
+function actLines(d,t){return (t.acts||[]).filter(a=>d.a&&d.a[a.k]).map(a=>{const s=detStr(d,a);return `<span class="dl">✔ <b>${esc(a.short||a.label)}</b>${s?' : '+esc(s):''}</span>`})}
+function actsEd(t){return (t.acts||[]).map((a,i)=>`<div class="er"><div class="top2"><input data-b="t.acts.${i}.label" placeholder="Intervention (ex : Changement du four)" value="${esc(a.label)}"><button class="xbtn" data-act="del-row" data-w="acts" data-i="${i}">✕</button></div>
+  <div class="grid2"><div><label>Titre court (fiche A4)</label><input data-b="t.acts.${i}.short" value="${esc(a.short)}"></div><div><label>Bilan (ex : fours changés)</label><input data-b="t.acts.${i}.stat" value="${esc(a.stat)}"></div></div>
+  <label>Ligne sur le bon de livraison (optionnel)</label><input data-b="t.acts.${i}.bl" value="${esc(a.bl)}">
+  ${(a.det||[]).map((x,j)=>`<div class="er" style="background:#fff"><div class="top2"><input data-b="t.acts.${i}.det.${j}.label" placeholder="Détail (ex : Capacité)" value="${esc(x.label)}"><button class="xbtn" data-act="del-det" data-i="${i}" data-j="${j}">✕</button></div>
+   <div class="grid2"><div><label>Type</label><select data-b="t.acts.${i}.det.${j}.type"><option value="choice" ${x.type==='choice'?'selected':''}>Choix</option><option value="text" ${x.type==='text'?'selected':''}>Texte</option><option value="num" ${x.type==='num'?'selected':''}>Nombre</option></select></div>
+   <div><label>Choix (séparés par ,)</label><input data-list="1" data-b="t.acts.${i}.det.${j}.opts" value="${esc((x.opts||[]).join(', '))}"></div></div></div>`).join('')}
+  <button class="btn gh sm" style="margin-top:8px" data-act="add-det" data-i="${i}">+ Détail (RAM, marque…)</button></div>`).join('')}
+function sheet(html){const o=document.createElement('div');o.className='ov noprint';o.innerHTML='<div class="sh">'+html+'</div>';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o)o.remove()});return o}
+function tplGrid(sel){return `<div class="tgrid">${S.templates.map(t=>`<button class="tbtn ${t.id===sel?'on':''}" data-pick="${esc(t.id)}"><i>${t.ic||'🔧'}</i>${esc(t.name)}</button>`).join('')}</div>`}
+function pickTpl(title,sel,cb){const o=sheet(`<h2>${title}</h2>${tplGrid(sel)}<button class="btn gh blk" style="margin-top:12px" data-close>Annuler</button>`);
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){o.remove();cb(b.dataset.pick)}else if(e.target.closest('[data-close]'))o.remove()})}
+
+function settingsV(){
+  const g=S.settings;const i=(l,k,p)=>`<label>${l}</label><input data-b="g.${k}" value="${esc(g[k])}" ${p?`placeholder="${esc(p)}"`:''}>`;
+  return topbar('Réglages','Entreprise, sauvegarde',true)+
+  `<div class="wrap noprint">
+   <div class="card"><h3>Mon entreprise (sur tous les documents)</h3>
+    ${i('Nom de l\'entreprise','entreprise')}${i('Activité','activite')}${i('Adresse','adresse')}
+    <div class="grid2"><div>${i('Téléphone','tel')}</div><div>${i('E-mail','email')}</div></div>
+    <div class="grid2"><div>${i('ICE','ice')}</div><div>${i('IF','if')}</div></div>
+    <div class="grid2"><div>${i('TP','tp')}</div><div>${i('RIB (affiché sur le BL)','rib')}</div></div>
+    ${i('Technicien par défaut','technicien')}</div>
+   <div class="card"><h3>Sauvegarde</h3><div class="btns">
+    <button class="btn" data-act="json">Sauvegarde complète (fichier)</button>
+    <button class="btn gh" data-act="import">Restaurer une sauvegarde</button></div>
+    <div class="hint">Faites une sauvegarde chaque jour et envoyez-la vous (WhatsApp, e-mail). Si les données du navigateur sont effacées, tout disparaît.</div></div>
+  </div>`;
+}
+
+function templatesV(){
+  const list=S.templates.map(t=>`<button class="item" data-act="open-tpl" data-id="${esc(t.id)}"><div class="n"><span class="tic">${t.ic||'🔧'}</span>${esc(t.name)}</div>
+   <div class="m">${(t.acts||[]).length} interventions · ${t.checks.length} contrôles · ${t.fields.length} champs</div></button>`).join('');
+  return topbar('Modèles d\'appareils','Champs et contrôles de chaque type',true)+
+  `<div class="wrap noprint"><div class="hint">Un modèle définit ce qu'on saisit et ce qu'on contrôle pour un type d'appareil. Créez le vôtre ou modifiez les existants.</div>${list}</div>
+  <div class="dock noprint"><button class="btn am" data-act="add-tpl">+ Nouveau modèle</button></div>`;
+}
+function tplV(){
+  const t=tplOf(V.tid);
+  const fr=t.fields.map((f,i)=>`<div class="er"><div class="top2"><input data-b="t.fields.${i}.label" placeholder="Nom du champ" value="${esc(f.label)}"><button class="xbtn" data-act="del-row" data-w="fields" data-i="${i}">✕</button></div>
+    <div class="grid2"><div><label>Type</label><select data-b="t.fields.${i}.type"><option value="text" ${f.type==='text'?'selected':''}>Texte</option><option value="number" ${f.type==='number'?'selected':''}>Nombre</option></select></div>
+    <div><label>Titre court (colonne)</label><input data-b="t.fields.${i}.short" value="${esc(f.short)}"></div></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" style="width:auto" data-b="t.fields.${i}.col" ${f.col?'checked':''}> Colonne dédiée sur la fiche A4</label></div>`).join('');
+  const cr=t.checks.map((c,i)=>`<div class="er"><div class="top2"><input data-b="t.checks.${i}.label" placeholder="Contrôle" value="${esc(c.label)}"><button class="xbtn" data-act="del-row" data-w="checks" data-i="${i}">✕</button></div>
+    <div class="grid2"><div><label>Titre court</label><input data-b="t.checks.${i}.short" value="${esc(c.short)}"></div><div><label>Si anomalie (texte du bouton)</label><input data-b="t.checks.${i}.ko" value="${esc(c.ko)}"></div></div>
+    <label>Compter dans le bilan (ex : lampes à remplacer) — optionnel</label><input data-b="t.checks.${i}.stat" value="${esc(c.stat)}"></div>`).join('');
+  const gr=t.toggles.map((g,i)=>`<div class="er"><div class="top2"><input data-b="t.toggles.${i}.label" placeholder="Option Oui/Non" value="${esc(g.label)}"><button class="xbtn" data-act="del-row" data-w="toggles" data-i="${i}">✕</button></div>
+    <div class="grid2"><div><label>Titre court</label><input data-b="t.toggles.${i}.short" value="${esc(g.short)}"></div><div><label>Bilan (ex : câbles remplacés)</label><input data-b="t.toggles.${i}.stat" value="${esc(g.stat)}"></div></div>
+    <label>Ligne sur le bon de livraison (si Oui)</label><input data-b="t.toggles.${i}.bl" value="${esc(g.bl)}"></div>`).join('');
+  const ar=actsEd(t);
+  return topbar(esc(t.name),'Modèle d\'appareil',true)+
+  `<div class="wrap noprint">
+   <div class="card"><div class="grid2"><div><label>Nom du modèle</label><input data-b="t.name" value="${esc(t.name)}"></div><div><label>Icône (emoji)</label><input data-b="t.ic" value="${esc(t.ic||'')}"></div></div>
+    <div class="grid2"><div><label>Intitulé de l'emplacement</label><input data-b="t.locLabel" value="${esc(t.locLabel)}"></div><div><label>Titre court (colonne)</label><input data-b="t.locShort" value="${esc(t.locShort)}"></div></div>
+    <label>Marque / modèle par défaut</label><input data-b="t.model" value="${esc(t.model)}">
+    <label>Ligne principale sur le bon de livraison</label><textarea data-b="t.bl">${esc(t.bl)}</textarea></div>
+   <div class="card"><h3>Champs à saisir</h3>${fr}<button class="btn gh sm" style="margin-top:10px" data-act="add-row" data-w="fields">+ Champ</button></div>
+   <div class="card"><h3>Contrôles (✓ / ✗)</h3>${cr}<button class="btn gh sm" style="margin-top:10px" data-act="add-row" data-w="checks">+ Contrôle</button></div>
+   <div class="card"><h3>Options Oui / Non</h3>${gr}<button class="btn gh sm" style="margin-top:10px" data-act="add-row" data-w="toggles">+ Option</button></div>
+   <div class="card"><h3>Interventions (actions réalisées)</h3><div class="hint">Cases à cocher sur la fiche appareil. Ajoutez des « détails » (ex : capacité RAM, type DDR, marque antivirus) qui s'affichent quand l'intervention est cochée.</div>${ar}<button class="btn gh sm" style="margin-top:10px" data-act="add-row" data-w="acts">+ Intervention</button></div>
+   <div class="card"><div class="btns" style="margin-top:0"><button class="btn gh sm" data-act="dup-tpl">Dupliquer ce modèle</button><button class="btn rd sm" data-act="del-tpl">Supprimer ce modèle</button></div></div>
+  </div>`;
+}
+
+function previewV(){
+  const z=Math.min(1,(Math.min(window.innerWidth,900)-16)/794);
+  const m=mission(V.mid);let html='';
+  const sites=(V.kind==='bl'||V.kind==='facture')?[]:(V.all?m.sites.filter(s=>s.devices.length):[site(m,V.sid)]);
+  if(V.kind==='fiche'||V.kind==='fiche-all')html=sites.map(s=>sheetFiche(m,s)).join('');
+  else if(V.kind==='pv'||V.kind==='pv-all')html=sites.map(s=>sheetPV(m,s)).join('');
+  else if(V.kind==='bl')html=sheetBL(m);
+  else if(V.kind==='facture')html=sheetFacture(m);
+  if(!html)html='<div class="empty">Aucun site avec des appareils.</div>';
+  return `<div class="pvbar noprint"><button class="btn gh" data-act="back">← Retour</button><button class="btn am" data-act="print">Imprimer / PDF</button><button class="btn" data-act="share">📤 Partager</button></div>
+  <div class="hint noprint" style="padding:0 12px">Dans la fenêtre d'impression : « Enregistrer au format PDF », format A4.</div>
+  <div class="sheets">${html.replace(/<div class="sheet">/g,`<div class="sheet" style="zoom:${z}">`)}</div>`;
+}
+
+/* ================= Documents ================= */
+function mark(v){return v==='ok'?'<span class="okm">✓</span>':v==='ko'?'<span class="kom">✗</span>':'<span class="nc">–</span>'}
+function head(m,title,sub,rightExtra,noHd){
+  const st=S.settings;
+  const hd=(!noHd&&(m.hdrL||m.hdrC||m.hdrR))?`<div class="hd"><div>${br(m.hdrL)}</div><div>${br(m.hdrC)}</div><div>${br(m.hdrR)}</div></div><div class="rule"></div>`:'<div class="rule" style="margin-top:2px"></div>';
+  return hd+`<div class="brand"><div class="nm">${esc(st.entreprise)}<i>${esc(st.activite)}</i></div>
+   <div class="ch">${m.ref?'Réf. / BC n° <b>'+esc(m.ref)+'</b><br>':''}${rightExtra||''}</div></div>
+   <div class="tt"><h2>${title}</h2>${sub?`<div>${esc(sub)}</div>`:''}</div>`;
+}
+function foot(extra){const st=S.settings;
+  return `<div class="ft"><span>${esc(st.entreprise)} · ${esc(st.adresse)} · Tél : ${esc(st.tel)} · ${esc(st.email)}</span><span>ICE ${esc(st.ice)} · IF ${esc(st.if)} · TP ${esc(st.tp)}${extra||''}</span></div>`}
+function infoGrid(m,s){
+  const tech=s.technicien||m.technicien||S.settings.technicien||'';
+  return `<div class="ig"><div class="w"><small>Établissement / site</small><b>${esc(s.name)}</b></div>
+   <div><small>Code</small><span>${esc(s.code)||'&nbsp;'}</span></div><div><small>${esc(m.siteType||'Type')}</small><span>${esc(s.type)||'&nbsp;'}</span></div>
+   <div class="lst"><small>${esc(m.siteVille||'Ville')}</small><span>${esc(s.ville)||'&nbsp;'}</span></div><div class="lst"><small>Technicien</small><span>${esc(tech)||'&nbsp;'}</span></div></div>`;
+}
+function sign(m,s,labelL,labelR){
+  return `<div class="sig"><div><div class="h">${labelL||'Le prestataire'}<small>${esc(S.settings.entreprise)}</small></div><div class="f">Nom, qualité, cachet et signature</div></div>
+  <div><div class="h">${labelR||esc(m.signClient||'Le client')}<small>${esc(s?s.name:m.client)}</small></div><div class="f">Nom, qualité, cachet et signature</div></div></div>`;
+}
+function groups(s){const g=[];s.devices.forEach(d=>{let x=g.find(y=>y.t.id===d.tpl);if(!x){x={t:tplOf(d.tpl),list:[]};g.push(x)}x.list.push(d)});return g}
+
+function blockFor(g){
+  const t=g.t;
+  return `<div class="gt">${esc(t.name)} — ${g.list.length}</div>`+g.list.map((d,i)=>{
+    const L=[];
+    (t.fields||[]).forEach(f=>{const v=d.f?d.f[f.k]:'';if(v!==undefined&&v!=='')L.push(`<span class="dl"><b>${esc(f.short||f.label)}</b> : ${esc(v)}</span>`)});
+    (t.toggles||[]).filter(x=>d.t&&d.t[x.k]).forEach(x=>L.push(`<span class="dl">✔ ${esc(x.label)}</span>`));
+    actLines(d,t).forEach(l=>L.push(l));
+    const ps=(d.pieces||[]).filter(p=>p.n);if(ps.length)L.push(`<span class="dl"><b>Pièces</b> : ${ps.map(p=>esc(p.n)+(p.q&&+p.q!==1?' ×'+esc(p.q):'')).join(', ')}</span>`);
+    return `<div class="dc"><div class="dh"><b>${i+1}. ${esc(d.loc||t.locShort||'')}</b><span>${esc(d.model)} · <b class="sn">${esc(d.serial)}</b></span></div>
+    <div class="ckg">${t.checks.map(c=>`<div class="ck"><span>${esc(c.short||c.label)}</span>${mark(d.c?d.c[c.k]:'')}</div>`).join('')}</div>
+    ${L.length?`<div class="dd">${L.join('')}</div>`:''}${d.obs?`<div class="dd"><b>Obs. :</b> ${esc(d.obs)}</div>`:''}</div>`}).join('');
+}
+function tableFor(g){
+  if(g.t.fields.filter(f=>f.col).length+g.t.checks.length+g.t.toggles.length>10)return blockFor(g);
+  const t=g.t,cols=t.fields.filter(f=>f.col),det=t.fields.filter(f=>!f.col);
+  const n=t.checks.length,nt=t.toggles.length;
+  const avail=100-31-7*cols.length-8*nt-18;
+  const w=n?Math.max(3.4,Math.min(5.7,avail/n)):0;
+  const colg=`<col style="width:5%"><col style="width:9%"><col style="width:17%">${cols.map(()=>'<col style="width:7%">').join('')}${t.checks.map(()=>`<col style="width:${w}%">`).join('')}${t.toggles.map(()=>'<col style="width:8%">').join('')}<col>`;
+  const th=`<tr><th>N°</th><th>${esc(t.locShort||t.locLabel||'Empl.')}</th><th>Modèle<br>N° de série</th>${cols.map(f=>`<th>${esc(f.short||f.label)}</th>`).join('')}${t.checks.map(c=>`<th>${esc(c.short||c.label)}</th>`).join('')}${t.toggles.map(x=>`<th>${esc(x.short||x.label)}</th>`).join('')}<th>Détails / observations</th></tr>`;
+  const rows=g.list.map((d,i)=>{
+    const lines=[];
+    det.forEach(f=>{if(d.f&&d.f[f.k]!==undefined&&d.f[f.k]!=='')lines.push(`<span class="dl"><b>${esc(f.short||f.label)}</b> : ${esc(d.f[f.k])}</span>`)});
+    actLines(d,t).forEach(l=>lines.push(l));
+    const ps=(d.pieces||[]).filter(p=>p.n);if(ps.length)lines.push(`<span class="dl"><b>Pièces</b> : ${ps.map(p=>esc(p.n)+(p.q&&+p.q!==1?' ×'+esc(p.q):'')).join(', ')}</span>`);
+    if(d.obs)lines.push(`<span class="dl">${esc(d.obs)}</span>`);
+    return `<tr><td class="n">${i+1}</td><td>${esc(d.loc)}</td><td class="l"><small>${esc(d.model)}</small><b class="sn">${esc(d.serial)}</b></td>
+     ${cols.map(f=>`<td>${esc(d.f?d.f[f.k]:'')}</td>`).join('')}${t.checks.map(c=>`<td>${mark(d.c?d.c[c.k]:'')}</td>`).join('')}
+     ${t.toggles.map(x=>`<td>${d.t&&d.t[x.k]?'<span class="yes">OUI</span>':'<span class="no">NON</span>'}</td>`).join('')}<td class="l">${lines.join('')}</td></tr>`}).join('');
+  const nc=3+cols.length+n+nt+1;
+  return `<div class="gt">${esc(t.name)} — ${g.list.length}</div><table class="dv"><colgroup>${colg}</colgroup><thead>${th}</thead><tbody>${rows}</tbody></table>`;
+}
+function statCards(s){
+  const n=s.devices.length,an=s.devices.filter(d=>anomalies(d)>0).length;
+  const cards=[[n+(s.expected?' / '+s.expected:''),'appareils contrôlés'],[an,'appareils avec anomalie']];
+  const map=new Map(),amap=new Map();
+  s.devices.forEach(d=>{const t=tplOf(d.tpl);
+    (t.acts||[]).forEach(a=>{if(a.stat)amap.set(a.stat,(amap.get(a.stat)||0)+(d.a&&d.a[a.k]?1:0))});
+    t.checks.forEach(c=>{if(c.stat){map.set(c.stat,(map.get(c.stat)||0)+(d.c&&d.c[c.k]==='ko'?1:0))}});
+    t.toggles.forEach(g=>{if(g.stat){map.set(g.stat,(map.get(g.stat)||0)+(d.t&&d.t[g.k]?1:0))}});});
+  amap.forEach((v,k)=>{if(v>0)map.set(k,v)});
+  [...map.entries()].slice(0,6).forEach(([k,v])=>cards.push([v,k]));
+  const col=['#14284b','#c62828','#f5a300','#1b8a4b','#14284b','#14284b'];
+  return `<div class="bilan" style="grid-template-columns:repeat(${Math.min(cards.length,4)},1fr)">${cards.map((c,i)=>`<div style="border-top-color:${col[i]}"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join('')}</div>`;
+}
+function sheetFiche(m,s){
+  const when=fdate(s.date)||'—';
+  return `<div class="sheet">${head(m,"Fiche d'intervention",m.objet,'Date d\'intervention : <b>'+when+'</b>'+(m.client?'<br>Client : <b>'+esc(m.client)+'</b>':''))}
+  ${infoGrid(m,s)}
+  ${s.devices.length?groups(s).map(tableFor).join(''):'<div class="gen" style="text-align:center">Aucun appareil enregistré</div>'}
+  ${statCards(s)}
+  <div class="leg"><span class="okm" style="font-size:8pt">✓</span> conforme &nbsp;·&nbsp; <span class="kom" style="font-size:8pt">✗</span> anomalie / à remplacer &nbsp;·&nbsp; <span class="nc">–</span> non vérifié</div>
+  ${s.note?`<div class="gen"><b>Observations générales :</b> ${esc(s.note)}</div>`:''}
+  <div class="sp"></div>${sign(m,s)}${foot(m.ref?' · '+esc(m.ref):'')}</div>`;
+}
+
+function blLines(devs){
+  const L=[];const byT=new Map();
+  devs.forEach(d=>{byT.set(d.tpl,(byT.get(d.tpl)||[]).concat(d))});
+  byT.forEach((list,id)=>{const t=tplOf(id);
+    L.push({des:t.bl||('Maintenance et entretien — '+t.name),qty:list.length,unit:'U'});
+    t.toggles.forEach(g=>{const c=list.filter(d=>d.t&&d.t[g.k]).length;if(c&&g.bl)L.push({des:g.bl,qty:c,unit:'U'})});
+    (t.acts||[]).forEach(a=>{if(!a.bl)return;const done=list.filter(d=>d.a&&d.a[a.k]);if(!done.length)return;
+      const g=new Map();done.forEach(d=>{const x=detStr(d,a);g.set(x,(g.get(x)||0)+1)});
+      g.forEach((q,x)=>L.push({des:a.bl+(x?' ('+x+')':''),qty:q,unit:'U'}))});});
+  const pm=new Map();
+  devs.forEach(d=>(d.pieces||[]).forEach(p=>{if(!p.n)return;const k=p.n.trim().toLowerCase();const q=+p.q||1;const o=pm.get(k)||{n:p.n.trim(),q:0};o.q+=q;pm.set(k,o)}));
+  pm.forEach(o=>L.push({des:'Fourniture de pièce de rechange : '+o.n,qty:o.q,unit:'U'}));
+  return L;
+}
+function lineTable(L,cap){
+  return `<table class="bl"><colgroup><col style="width:6%"><col><col style="width:9%"><col style="width:9%"></colgroup><thead><tr><th>N°</th><th>${cap||'Désignation des prestations'}</th><th class="c" style="text-align:center">Unité</th><th style="text-align:center">Qté</th></tr></thead>
+  <tbody>${L.map((l,i)=>`<tr><td class="c">${i+1}</td><td>${esc(l.des)}</td><td class="c">${l.unit}</td><td class="c"><b>${l.qty}</b></td></tr>`).join('')||'<tr><td colspan="4" class="c">—</td></tr>'}</tbody></table>`;
+}
+function sheetPV(m,s){
+  const L=blLines(s.devices),when=fdate(s.date)||'………………';
+  return `<div class="sheet">${head(m,'Procès-verbal de réception',m.objet,'Date : <b>'+when+'</b>')}
+  ${infoGrid(m,s)}
+  <div class="txt">Je soussigné(e), représentant(e) de <b>${esc(s.name)}</b>, atteste que la société <b>${esc(S.settings.entreprise)}</b> a exécuté, le <b>${when}</b>, les prestations ci-dessous${m.ref?' dans le cadre du bon de commande n° <b>'+esc(m.ref)+'</b>':''} :</div>
+  ${lineTable(L)}
+  ${statCards(s)}
+  <div class="gen"><b>Réserves / observations du client :</b><br><br><br></div>
+  <div class="txt" style="font-size:8.5pt;color:#3a4558">Le client reconnaît la bonne exécution et la réception des prestations mentionnées ci-dessus, sous réserve des observations éventuellement consignées.</div>
+  <div class="sp"></div>${sign(m,s)}${foot()}</div>`;
+}
+function sheetBL(m){
+  const st=S.settings,all=m.sites.flatMap(s=>s.devices),L=blLines(all);
+  const per=m.sites.filter(s=>s.devices.length);
+  const annex=per.length>1?`<div class="gt">Annexe — répartition par site</div><table class="bl"><colgroup><col style="width:6%"><col style="width:14%"><col><col style="width:14%"></colgroup><thead><tr><th>N°</th><th>Code</th><th>Site</th><th style="text-align:center">Appareils</th></tr></thead>
+   <tbody>${per.map((s,i)=>`<tr><td class="c">${i+1}</td><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td class="c"><b>${s.devices.length}</b></td></tr>`).join('')}
+   <tr><td></td><td></td><td style="text-align:right"><b>Total</b></td><td class="c"><b>${all.length}</b></td></tr></tbody></table>`:'';
+  return `<div class="sheet">${head(m,'Bon de livraison',m.objet,'BL n° <b>'+esc(m.blNum||'……')+'</b><br>Date : <b>'+(fdate(m.blDate)||'……')+'</b>')}
+  <div class="two"><div><small>Prestataire / émetteur</small><b>${esc(st.entreprise)}</b><br>${esc(st.adresse)}<br>Tél : ${esc(st.tel)} · ${esc(st.email)}<br>ICE ${esc(st.ice)} · IF ${esc(st.if)} · TP ${esc(st.tp)}</div>
+   <div><small>Client / maître d'ouvrage</small><b>${esc(m.client)}</b>${m.lieu?'<br>Lieu d\'exécution : '+esc(m.lieu):''}</div></div>
+  ${lineTable(L)}
+  ${annex}
+  <div class="gen"><b>Attestation de réception :</b> le maître d'ouvrage reconnaît la bonne exécution et la réception conforme des prestations et matériels mentionnés ci-dessus, sous réserve des observations éventuellement consignées.</div>
+  <div class="sp"></div>${sign(m,null,'Le prestataire',"Le maître d'ouvrage")}
+  <div class="ft"><span>${esc(st.entreprise)} — BL n° ${esc(m.blNum||'')}${m.ref?' — Réf. '+esc(m.ref):''}</span><span>${st.rib?'RIB : '+esc(st.rib):'ICE '+esc(st.ice)}</span></div></div>`;
+}
+
+/* ================= Actions ================= */
+function tmplDefaultFor(){const s=ST(),m=M();return s.devices.length?s.devices[s.devices.length-1].tpl:m.tplDefault||S.templates[0].id}
+const ACT={
+ back(){back()},
+ settings(){go({name:'settings'})},
+ templates(){go({name:'templates'})},
+ 'open-mission'(el){go({name:'mission',mid:el.dataset.id})},
+ 'open-site'(el){go({name:'site',mid:V.mid,sid:el.dataset.id})},
+ 'open-dev'(el){go({name:'device',mid:V.mid,sid:V.sid,di:+el.dataset.i})},
+ 'add-mission'(){let sel=S.templates[0].id;
+  const o=sheet(`<h2>Nouvelle mission</h2><label>Nom de la mission</label><input id="nm_n" placeholder="Ex : Imprimantes — Marrakech"><label>Client</label><input id="nm_c"><label>Matériel principal de la mission (modifiable à chaque appareil)</label>${tplGrid(sel)}<div class="btns"><button class="btn am blk" data-ok>Créer la mission</button><button class="btn gh blk" data-close>Annuler</button></div>`);
+  o.addEventListener('click',e=>{
+   const b=e.target.closest('[data-pick]');
+   if(b){sel=b.dataset.pick;o.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('on',x===b));return}
+   if(e.target.closest('[data-close]')){o.remove();return}
+   if(e.target.closest('[data-ok]')){
+    const name=o.querySelector('#nm_n').value.trim();if(!name){o.querySelector('#nm_n').focus();return}
+    const m={id:uid(),name,client:o.querySelector('#nm_c').value.trim(),ref:'',objet:'',lieu:'',technicien:'',tplDefault:sel,siteType:'Service',siteVille:'Ville',signClient:'Le responsable du site',hdrL:'',hdrC:'',hdrR:'',blNum:'',blDate:'',sites:[]};
+    o.remove();S.missions.unshift(m);save();go({name:'mission',mid:m.id});
+   }});
+ },
+ 'dup-mission'(){const m=M();const c=JSON.parse(JSON.stringify(m));c.id=uid();c.name=m.name+' (copie)';c.blNum='';c.ref='';c.sites.forEach(s=>{s.id=uid();s.devices=[];s.date='';s.note=''});S.missions.unshift(c);save();alert('Mission dupliquée (sans appareils).');back()},
+ 'del-mission'(){if(confirm('Supprimer cette mission et tous ses appareils ?')){S.missions=S.missions.filter(x=>x.id!==V.mid);save();back()}},
+ 'add-site'(){const n=prompt('Nom du site (école, bureau, agence…) :');if(!n)return;const s=newSite('',n,'','',0);M().sites.push(s);save();go({name:'site',mid:V.mid,sid:s.id})},
+ 'del-site'(){if(confirm('Supprimer ce site et ses appareils ?')){const m=M();m.sites=m.sites.filter(x=>x.id!==V.sid);save();back()}},
+ 'add-dev'(){const s=ST();pickTpl('Quel matériel ?',tmplDefaultFor(),id=>{if(!s.date)s.date=today();const prev=s.devices.filter(d=>d.tpl===id).pop();s.devices.push(newDevice(id,prev));save();go({name:'device',mid:V.mid,sid:V.sid,di:s.devices.length-1})})},
+ 'save-next'(){const s=ST();const prev=DV();s.devices.push(newDevice(prev.tpl,prev));save();V={name:'device',mid:V.mid,sid:V.sid,di:s.devices.length-1};render();window.scrollTo(0,0)},
+ 'del-dev'(){if(confirm('Supprimer cet appareil ?')){ST().devices.splice(V.di,1);save();back()}},
+ set(el){const d=DV(),k=el.dataset.k,v=el.dataset.v;d.c[k]=d.c[k]===v?'':v;save();render()},
+ tog(el){const d=DV(),k=el.dataset.k;d.t[k]=!d.t[k];save();render()},
+ 'tog-a'(el){const d=DV(),k=el.dataset.k;d.a[k]=!d.a[k];save();render()},
+ chip(el){const b=el.dataset.b,v=el.dataset.v;setPath(b,getPath(b)===v?'':v);save();render()},
+ 'add-det'(el){tplOf(V.tid).acts[+el.dataset.i].det.push({k:'k'+uid(),label:'',type:'choice',opts:[],u:''});save();render()},
+ 'del-det'(el){tplOf(V.tid).acts[+el.dataset.i].det.splice(+el.dataset.j,1);save();render()},
+ 'all-ok'(){const d=DV(),t=tplOf(d.tpl);t.checks.forEach(c=>d.c[c.k]='ok');save();render()},
+ 'add-piece'(){DV().pieces.push({n:'',q:1});save();render()},
+ 'del-piece'(el){DV().pieces.splice(+el.dataset.i,1);save();render()},
+ doc(el){const k=el.dataset.kind;go({name:'preview',mid:V.mid,sid:V.sid,kind:k,all:k.endsWith('-all')})},
+ print(){window.print()},
+ csv(){exportCSV(M())},
+ json(){dl('sauvegarde-fiches-'+today()+'.json',JSON.stringify(S),'application/json')},
+ import(){$('imp').click()},
+ 'open-tpl'(el){go({name:'tpl',tid:el.dataset.id})},
+ 'add-tpl'(){const n=prompt('Nom du nouveau modèle (ex : Photocopieur) :');if(!n)return;const t={id:uid(),name:n,locLabel:'Emplacement',locShort:'Empl.',model:'',bl:'Maintenance et entretien — '+n,fields:[],checks:[{k:'c'+uid(),label:'État général',short:'État',ko:'Anomalie',stat:''},{k:'c'+uid(),label:'Fonctionnement',short:'Fonct.',ko:'Anomalie',stat:''}],toggles:[],acts:[],ic:'🔧'};S.templates.push(t);save();go({name:'tpl',tid:t.id})},
+ 'dup-tpl'(){const t=JSON.parse(JSON.stringify(tplOf(V.tid)));t.id=uid();t.name+=' (copie)';S.templates.push(t);save();alert('Modèle dupliqué.');back()},
+ 'del-tpl'(){const used=S.missions.some(m=>m.sites.some(s=>s.devices.some(d=>d.tpl===V.tid)));
+   if(used){alert('Ce modèle est utilisé par des appareils. Impossible de le supprimer.');return}
+   if(S.templates.length<2){alert('Gardez au moins un modèle.');return}
+   if(confirm('Supprimer ce modèle ?')){S.templates=S.templates.filter(t=>t.id!==V.tid);save();back()}},
+ 'add-row'(el){const t=tplOf(V.tid),w=el.dataset.w,k='k'+uid();
+   if(w==='fields')t.fields.push({k,label:'',type:'text',col:false,short:''});
+   if(w==='checks')t.checks.push({k,label:'',short:'',ko:'Anomalie',stat:''});
+   if(w==='toggles')t.toggles.push({k,label:'',short:'',stat:'',bl:''});
+   if(w==='acts')t.acts.push({k,label:'',short:'',stat:'',bl:'',det:[]});
+   save();render()},
+ 'del-row'(el){tplOf(V.tid)[el.dataset.w].splice(+el.dataset.i,1);save();render()}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f)f(el)});
+
+function ctxObj(k){
+  if(k==='g')return S.settings;
+  if(k==='m')return M();
+  if(k==='s')return ST();
+  if(k==='d')return DV();
+  if(k==='t')return tplOf(V.tid);
+  if(k==='f')return finOf(M());
+}
+function getPath(b){const parts=b.split('.');let o=ctxObj(parts[0]);for(let i=1;i<parts.length&&o!=null;i++)o=o[parts[i]];return o}
+function setPath(b,val){
+  const parts=b.split('.');let o=ctxObj(parts[0]);if(!o)return;
+  for(let i=1;i<parts.length-1;i++){if(o[parts[i]]==null)o[parts[i]]={};o=o[parts[i]]}
+  o[parts[parts.length-1]]=val;
+}
+function onField(e){
+  const t=e.target;if(!t.dataset)return;
+  if(t.dataset.chg==='tpl'&&e.type==='change'){const d=DV();d.tpl=t.value;const tp=tplOf(t.value);if(!d.model)d.model=tp.model||'';save();render();return}
+  const b=t.dataset.b;if(!b)return;
+  let v=t.type==='checkbox'?t.checked:t.value;
+  if(t.dataset.num)v=v===''?'':(parseFloat(v)||0);
+  if(t.dataset.list)v=v.split(',').map(x=>x.trim()).filter(Boolean);
+  setPath(b,v);save();
+  if(V.name==='fin')finLive();
+}
+document.addEventListener('input',onField);document.addEventListener('change',onField);
+$('imp').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.missions)throw 0;
+    if(confirm('Remplacer toutes les données actuelles par cette sauvegarde ?')){S=o;normalize();save();stack.length=0;V={name:'home'};render()}}
+   catch(err){alert('Fichier invalide.')}};
+  r.readAsText(f);e.target.value='';
+});
+
+/* ================= Outils : montants, lettres ================= */
+const money=n=>(+n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/[\u202f\u00a0]/g,' ');
+const num=v=>parseFloat(String(v==null?'':v).replace(',','.'))||0;
+function frW(n,noS){n=Math.floor(n);if(n===0)return 'zéro';
+ const u=['','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+ const t=['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+ const b100=(n,ns)=>{if(n<20)return u[n];const d=Math.floor(n/10),r=n%10;
+  if(d===7||d===9)return t[d]+(d===7&&r===1?' et ':'-')+u[10+r];
+  if(d===8)return r===0?(ns?'quatre-vingt':'quatre-vingts'):'quatre-vingt-'+u[r];
+  if(r===0)return t[d];if(r===1)return t[d]+' et un';return t[d]+'-'+u[r]};
+ const b1000=(n,ns)=>{const c=Math.floor(n/100),r=n%100;let s='';if(c>0)s=(c===1?'cent':u[c]+' cent')+(r===0&&c>1&&!ns?'s':'');if(r>0)s+=(s?' ':'')+b100(r,ns);return s};
+ const m=Math.floor(n/1e6),k=Math.floor(n%1e6/1000),r=n%1000;let s='';
+ if(m)s+=b1000(m,true)+' million'+(m>1?'s':'');
+ if(k)s+=(s?' ':'')+(k===1?'mille':b1000(k,true)+' mille');
+ if(r)s+=(s?' ':'')+b1000(r,noS);return s}
+function montantLettres(x){x=Math.round((+x||0)*100)/100;const i=Math.floor(x),c=Math.round((x-i)*100);
+ let s=frW(i)+' dirham'+(i>1?'s':'');if(c)s+=' et '+frW(c)+' centime'+(c>1?'s':'');return s.charAt(0).toUpperCase()+s.slice(1)}
+
+/* ================= Frais & facture ================= */
+const CATS=[['Matériel','📦','',true],["Main d'œuvre",'🛠️',"Main d'œuvre / intervention",true],['Déplacement','🚗','Frais de déplacement',true],['Carburant','⛽','Carburant',true],['Autoroute','🛣️',"Frais d'autoroute (péage)",true],['Repas','🍽️','Frais de repas',true],['Hébergement','🏨',"Frais d'hébergement",true],['Autre','➕','',true]];
+function finOf(m){m.fin=m.fin||{};const f=m.fin;
+ if(!f.doc)f.doc='Facture';if(f.num==null)f.num='';if(f.date==null)f.date='';if(f.tva==null)f.tva=20;if(f.remise==null)f.remise=0;
+ if(!f.pay)f.pay='Virement bancaire';if(f.note==null)f.note='';if(f.addr==null)f.addr='';if(f.ice==null)f.ice='';if(!f.lines)f.lines=[];return f}
+function finCalc(m){const f=finOf(m);let ht=0,dep=0;const catB={},catC={};
+ f.lines.forEach(l=>{const t=num(l.q)*num(l.pu),bill=l.fact!==false;if(bill){ht+=t;catB[l.cat]=(catB[l.cat]||0)+t}
+  const c=(l.cout!==''&&l.cout!=null)?num(l.cout):(bill?0:t);dep+=c;catC[l.cat]=(catC[l.cat]||0)+c});
+ const rem=ht*num(f.remise)/100,net=ht-rem,tva=net*num(f.tva)/100,ttc=net+tva;
+ return {ht,rem,net,tva,ttc,dep,marge:net-dep,catB,catC}}
+function finSumH(m){const c=finCalc(m);
+ return `<div class="stats"><div class="stat"><b>${money(c.net)}</b><span>Facturé HT (DH)</span></div><div class="stat"><b>${money(c.ttc)}</b><span>Total TTC (DH)</span></div>
+ <div class="stat"><b>${money(c.dep)}</b><span>Dépenses (DH)</span></div><div class="stat"><b style="color:${c.marge<0?'var(--ko)':'var(--ok)'}">${money(c.marge)}</b><span>Marge (DH)</span></div></div>`}
+function finBadge(m){return m.fin&&m.fin.lines&&m.fin.lines.length?' · '+money(finCalc(m).ttc)+' DH':''}
+function finLive(){const m=M();if(!m)return;const s=$('finsum');if(s)s.innerHTML=finSumH(m);
+ finOf(m).lines.forEach(l=>{const e=document.querySelector('[data-lt="'+l.id+'"]');if(e)e.textContent=money(num(l.q)*num(l.pu))+' DH'})}
+function finV(){
+ const m=M(),f=finOf(m);
+ const inp=(l,k,ph,t)=>`<label>${l}</label><input ${t||''} data-b="f.${k}" value="${esc(f[k])}" ${ph?`placeholder="${esc(ph)}"`:''}>`;
+ const order=CATS.map(c=>c[0]);f.lines.forEach(l=>{if(!order.includes(l.cat))order.push(l.cat)});
+ const lineH=(l,i)=>{const bill=l.fact!==false;
+  return `<div class="fl"><div class="top2"><input data-b="f.lines.${i}.des" placeholder="Désignation" value="${esc(l.des)}"><button class="xbtn" data-act="fin-del" data-i="${i}">✕</button></div>
+  <div class="grid3"><div><label>Qté</label><input type="number" inputmode="decimal" data-num="1" data-b="f.lines.${i}.q" value="${esc(l.q)}"></div>
+  <div><label>Prix unit. (DH)</label><input type="number" inputmode="decimal" data-num="1" data-b="f.lines.${i}.pu" value="${esc(l.pu)}"></div>
+  <div><label>Coût réel (opt.)</label><input type="number" inputmode="decimal" data-num="1" data-b="f.lines.${i}.cout" value="${esc(l.cout)}"></div></div>
+  <div class="flf"><button class="chip ${bill?'on':''}" data-act="fin-fact" data-i="${i}">${bill?'✓ Facturé au client':'Dépense interne (non facturée)'}</button><b data-lt="${esc(l.id)}">${money(num(l.q)*num(l.pu))} DH</b></div></div>`};
+ const groups=order.map(c=>{const ls=f.lines.map((l,i)=>[l,i]).filter(x=>x[0].cat===c);if(!ls.length)return '';
+  const ic=(CATS.find(x=>x[0]===c)||[0,'•'])[1];return `<div class="card"><h3>${ic} ${esc(c)}</h3>${ls.map(x=>lineH(x[0],x[1])).join('')}</div>`}).join('');
+ const tvaOpts=[0,7,10,14,20].map(v=>`<option value="${v}" ${+f.tva===v?'selected':''}>${v} %</option>`).join('');
+ const docOpts=['Facture','Devis','Facture proforma','Note de frais'].map(v=>`<option ${f.doc===v?'selected':''}>${v}</option>`).join('');
+ return topbar('Frais & Facture',esc(m.name),true)+
+ `<div class="wrap noprint"><div id="finsum">${finSumH(m)}</div>
+  <div class="card"><h3>Ajouter une ligne</h3><div class="chips">${CATS.map(c=>`<button class="chip" data-act="fin-add" data-c="${esc(c[0])}">${c[1]} ${esc(c[0])}</button>`).join('')}</div>
+   <button class="btn gh sm blk" style="margin-top:10px" data-act="fin-import">⤓ Importer le matériel & prestations des fiches</button>
+   <div class="hint">« Facturé » = apparaît sur la facture. « Dépense interne » = frais que vous payez sans les facturer (comptés dans la marge).</div></div>
+  ${groups||'<div class="empty">Aucune ligne.<br>Touchez une catégorie ci-dessus.</div>'}
+  <details><summary>Réglages de la facture</summary>
+   <label>Type de document</label><select data-b="f.doc">${docOpts}</select>
+   <div class="grid2"><div>${inp('N° document','num','2026/001')}</div><div><label>Date</label><input type="date" data-b="f.date" value="${esc(f.date)}"></div></div>
+   <div class="grid2"><div><label>TVA</label><select data-b="f.tva" data-num="1">${tvaOpts}</select></div><div><label>Remise (%)</label><input type="number" inputmode="decimal" data-num="1" data-b="f.remise" value="${esc(f.remise)}"></div></div>
+   ${inp('Adresse du client','addr')}${inp('ICE du client','ice')}${inp('Mode de paiement','pay')}
+   <label>Note / conditions</label><textarea data-b="f.note" placeholder="Ex : paiement à 30 jours">${esc(f.note)}</textarea></details>
+  <div class="card"><div class="btns" style="margin-top:0"><button class="btn am" data-act="fin-doc">Aperçu ${esc(f.doc)} (PDF / partager)</button>
+   <button class="btn gh" data-act="fin-xlsx">Excel du compte complet (interne)</button></div></div></div>`}
+function sheetFacture(m){
+ const f=finOf(m),c=finCalc(m),st=S.settings;
+ const lines=f.lines.filter(l=>l.fact!==false&&(l.des||num(l.q)*num(l.pu)));
+ const order=CATS.map(x=>x[0]);lines.forEach(l=>{if(!order.includes(l.cat))order.push(l.cat)});
+ let n=0;const rows=order.map(cat=>{const ls=lines.filter(l=>l.cat===cat);if(!ls.length)return '';
+  const sub=ls.reduce((a,l)=>a+num(l.q)*num(l.pu),0);
+  return `<tr class="cat"><td colspan="5"><b>${esc(cat)}</b></td></tr>`+ls.map(l=>{n++;return `<tr><td class="c">${n}</td><td>${esc(l.des)}</td><td class="c">${esc(num(l.q))}</td><td class="r">${money(num(l.pu))}</td><td class="r">${money(num(l.q)*num(l.pu))}</td></tr>`}).join('')+
+   (ls.length>1?`<tr class="sub"><td colspan="4" class="r">Sous-total ${esc(cat)}</td><td class="r">${money(sub)}</td></tr>`:'')}).join('');
+ const tot=`<table class="tot"><tr><td>Total HT</td><td>${money(c.ht)} DH</td></tr>${c.rem?`<tr><td>Remise (${esc(f.remise)} %)</td><td>- ${money(c.rem)} DH</td></tr><tr><td>Net HT</td><td>${money(c.net)} DH</td></tr>`:''}
+  <tr><td>TVA (${esc(f.tva)} %)</td><td>${money(c.tva)} DH</td></tr><tr class="g"><td>TOTAL TTC</td><td>${money(c.ttc)} DH</td></tr></table>`;
+ const lib=f.doc.toLowerCase();
+ return `<div class="sheet">${head(m,esc(f.doc),'','N° <b>'+esc(f.num||'……')+'</b><br>Date : <b>'+(fdate(f.date)||'……')+'</b>',true)}
+ <div class="two"><div><small>Émetteur</small><b>${esc(st.entreprise)}</b><br>${esc(st.adresse)}<br>Tél : ${esc(st.tel)} · ${esc(st.email)}<br>ICE ${esc(st.ice)} · IF ${esc(st.if)} · TP ${esc(st.tp)}</div>
+ <div><small>Client</small><b>${esc(m.client||m.name)}</b>${f.addr?'<br>'+esc(f.addr):''}${f.ice?'<br>ICE '+esc(f.ice):''}${m.ref?'<br>Réf. / BC : '+esc(m.ref):''}</div></div>
+ ${m.objet?`<div class="txt" style="font-size:8.5pt"><b>Objet :</b> ${esc(m.objet)}</div>`:''}
+ <table class="bl fa"><colgroup><col style="width:6%"><col><col style="width:9%"><col style="width:17%"><col style="width:17%"></colgroup><thead><tr><th>N°</th><th>Désignation</th><th style="text-align:center">Qté</th><th style="text-align:right">PU HT (DH)</th><th style="text-align:right">Total HT (DH)</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="c">—</td></tr>'}</tbody></table>
+ ${tot}
+ <div class="gen" style="margin-top:10px">Arrêté la présente ${esc(lib)} à la somme de : <b>${esc(montantLettres(c.ttc))} TTC</b>.<br>Mode de paiement : ${esc(f.pay)}${st.rib?' — RIB : '+esc(st.rib):''}${f.note?'<br>'+esc(f.note):''}</div>
+ <div class="sp"></div>${sign(m,null,'Le prestataire','Le client — Bon pour accord')}${foot()}</div>`}
+function finSheet(m,internal){const f=finOf(m),c=finCalc(m);
+ const L=f.lines.filter(l=>internal||l.fact!==false);
+ const head=['N°','Catégorie','Désignation','Qté','PU (DH)','Total (DH)'].concat(internal?['Coût réel (DH)','Facturé']:[]);
+ const rows=[[f.doc+' n° '+(f.num||'')],['Client',m.client||''],['Date',fdate(f.date)],[],head];
+ L.forEach((l,i)=>rows.push([i+1,l.cat,l.des,num(l.q),num(l.pu),Math.round(num(l.q)*num(l.pu)*100)/100].concat(internal?[l.cout!==''&&l.cout!=null?num(l.cout):'',l.fact!==false?'Oui':'Non']:[])));
+ rows.push([]);const R=x=>Math.round(x*100)/100;
+ rows.push(['','','','','Total HT',R(c.ht)]);if(c.rem)rows.push(['','','','','Remise',-R(c.rem)]);
+ rows.push(['','','','','TVA '+f.tva+' %',R(c.tva)]);rows.push(['','','','','TOTAL TTC',R(c.ttc)]);
+ if(internal){rows.push([]);rows.push(['','','','','Dépenses',R(c.dep)]);rows.push(['','','','','Marge (net HT − dépenses)',R(c.marge)])}
+ return {name:internal?'Compte complet':f.doc,rows,hr:4}}
+
+/* ================= Tableau des appareils (CSV / Excel) ================= */
+function deviceTable(m,sites){
+ sites=sites||m.sites;
+ const tp=[...new Set(sites.flatMap(s=>s.devices.map(d=>d.tpl)))].map(tplOf);
+ const fl=[],cl=[],tl=[],al=[];
+ tp.forEach(t=>{t.fields.forEach(f=>{if(!fl.includes(f.label))fl.push(f.label)});t.checks.forEach(c=>{if(!cl.includes(c.label))cl.push(c.label)});t.toggles.forEach(g=>{if(!tl.includes(g.label))tl.push(g.label)});(t.acts||[]).forEach(a=>{if(!al.includes(a.label))al.push(a.label)})});
+ const H=['Code','Site',m.siteVille||'Ville','Date','Technicien','N°','Type','Emplacement','Modèle','N° série',...fl,...cl,...tl,...al,'Pièces','Observations'];
+ const lab={ok:'OK',ko:'KO'};const R=[H];
+ sites.forEach(s=>s.devices.forEach((d,i)=>{
+  const t=tplOf(d.tpl);
+  const fv=fl.map(l=>{const f=t.fields.find(x=>x.label===l);return f&&d.f?d.f[f.k]:''});
+  const cv=cl.map(l=>{const c=t.checks.find(x=>x.label===l);return c&&d.c?(lab[d.c[c.k]]||''):''});
+  const tv=tl.map(l=>{const g=t.toggles.find(x=>x.label===l);return g?(d.t&&d.t[g.k]?'Oui':'Non'):''});
+  const av=al.map(l=>{const a=(t.acts||[]).find(x=>x.label===l);return a&&d.a&&d.a[a.k]?('Oui'+(detStr(d,a)?' : '+detStr(d,a):'')):''});
+  R.push([s.code,s.name,s.ville,fdate(s.date),s.technicien||m.technicien||S.settings.technicien,i+1,t.name,d.loc,d.model,d.serial,...fv,...cv,...tv,...av,(d.pieces||[]).filter(p=>p.n).map(p=>p.n+' x'+(p.q||1)).join(' | '),d.obs])}));
+ return R}
+function exportCSV(m){
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ dl('export-'+slug(m.name)+'-'+today()+'.csv','\ufeff'+deviceTable(m).map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
+function exportXLSX(m){
+ const sh=[{name:'Appareils',rows:deviceTable(m)}];if(finOf(m).lines.length)sh.push(finSheet(m,true));
+ dl('export-'+slug(m.name)+'-'+today()+'.xlsx',xlsxBuild(sh),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+
+/* ================= XLSX (écrit à la main) ================= */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+const enc=s=>new TextEncoder().encode(s);
+function zipStore(files){
+ const chunks=[],cd=[];let off=0;const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+ files.forEach(f=>{const name=enc(f.name),data=typeof f.data==='string'?enc(f.data):f.data,crc=crc32(data);
+  const lh=Uint8Array.from([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0)]);
+  chunks.push(lh,name,data);
+  cd.push(Uint8Array.from([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),name);
+  off+=lh.length+name.length+data.length});
+ const cs=cd.reduce((a,c)=>a+c.length,0);
+ const end=Uint8Array.from([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+ const all=[...chunks,...cd,end],out=new Uint8Array(all.reduce((a,c)=>a+c.length,0));let p=0;all.forEach(c=>{out.set(c,p);p+=c.length});return out}
+const colL=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+const xe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function xlsxBuild(sheets){
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+ const names=sheets.map((s,i)=>(String(s.name).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||'Feuille'+(i+1)));
+ const ws=sheets.map(sh=>{const hr=sh.hr==null?0:sh.hr;
+  const rows=sh.rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{if(v===''||v==null)return '';const ref=colL(ci)+(ri+1),st=ri===hr?' s="1"':'';
+   return typeof v==='number'&&isFinite(v)?`<c r="${ref}"${st}><v>${v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')}</row>`).join('');
+  const w=[];sh.rows.forEach((r,ri)=>{if(ri<hr)return;r.forEach((v,i)=>{w[i]=Math.max(w[i]||8,Math.min(45,String(v==null?'':v).length+2))})});
+  return X+`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${rows}</sheetData></worksheet>`});
+ const files=[
+  {name:'[Content_Types].xml',data:X+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${ws.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+  {name:'_rels/.rels',data:X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {name:'xl/workbook.xml',data:X+`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n,i)=>`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+  {name:'xl/_rels/workbook.xml.rels',data:X+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ws.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${ws.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+  {name:'xl/styles.xml',data:X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14284B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+ ].concat(ws.map((x,i)=>({name:`xl/worksheets/sheet${i+1}.xml`,data:x})));
+ return zipStore(files)}
+
+/* ================= PDF (pages image JPEG) ================= */
+function makePdf(pages){
+ const parts=[],offs=[];let len=0;
+ const push=x=>{const b=typeof x==='string'?enc(x):x;parts.push(b);len+=b.length};
+ const obj=(n,body)=>{offs[n]=len;push(n+' 0 obj\n'+body+'\nendobj\n')};
+ push(Uint8Array.from([0x25,0x50,0x44,0x46,0x2d,0x31,0x2e,0x34,0x0a,0x25,0xe2,0xe3,0xcf,0xd3,0x0a]));
+ const N=pages.length;
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+ pages.forEach((p,i)=>{const pg=3+3*i,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+  obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(pg+2)+' 0 R >> >> /Contents '+(pg+1)+' 0 R >>');
+  obj(pg+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  offs[pg+2]=len;push((pg+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpg.length+' >>\nstream\n');push(p.jpg);push('\nendstream\nendobj\n')});
+ const xr=len,total=3+3*N;
+ push('xref\n0 '+total+'\n0000000000 65535 f \n');for(let i=1;i<total;i++)push(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+ push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+ const out=new Uint8Array(len);let p=0;parts.forEach(c=>{out.set(c,p);p+=c.length});return out}
+async function sheetsToPdf(htmls){
+ const W=794,H=1123,SC=2,pages=[];
+ const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ for(const html of htmls){
+  const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0;width:'+W+'px';host.innerHTML=html;document.body.appendChild(host);
+  const el=host.firstElementChild;el.style.cssText='width:'+W+'px;min-height:'+H+'px;box-shadow:none;zoom:1;margin:0';
+  const h=Math.max(H,Math.ceil(el.scrollHeight));
+  const xml=new XMLSerializer().serializeToString(el);host.remove();
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+h+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+xml+'</div></foreignObject></svg>';
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const full=document.createElement('canvas');full.width=W*SC;full.height=h*SC;const cx=full.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,full.width,full.height);cx.drawImage(img,0,0,W*SC,h*SC);
+  for(let y=0;y<h;y+=H){const pc=document.createElement('canvas');pc.width=W*SC;pc.height=H*SC;const px=pc.getContext('2d');px.fillStyle='#fff';px.fillRect(0,0,pc.width,pc.height);
+   px.drawImage(full,0,y*SC,W*SC,H*SC,0,0,W*SC,H*SC);
+   const b=atob(pc.toDataURL('image/jpeg',0.92).split(',')[1]),jpg=new Uint8Array(b.length);for(let i=0;i<b.length;i++)jpg[i]=b.charCodeAt(i);
+   pages.push({w:W*SC,h:H*SC,jpg})}}
+ return makePdf(pages)}
+
+/* ================= Partage / envoi ================= */
+function docBundle(){
+ const m=mission(V.mid),k=V.kind,who=S.settings.entreprise,base=slug(m.name);
+ const sites=(k==='bl'||k==='facture')?[]:(V.all?m.sites.filter(s=>s.devices.length):[site(m,V.sid)]);
+ const one=V.all?'':sites[0]?sites[0].name:'';
+ if(k==='fiche'||k==='fiche-all')return {html:sites.map(s=>sheetFiche(m,s)),xl:[{name:'Appareils',rows:deviceTable(m,sites)}],name:'fiche-'+base+(V.all?'':'-'+slug(one)),text:"Bonjour, veuillez trouver ci-joint la fiche d'intervention"+(one?' — '+one:'')+'.\n'+who};
+ if(k==='pv'||k==='pv-all')return {html:sites.map(s=>sheetPV(m,s)),xl:[{name:'Appareils',rows:deviceTable(m,sites)}],name:'pv-'+base+(V.all?'':'-'+slug(one)),text:'Bonjour, veuillez trouver ci-joint le procès-verbal de réception'+(one?' — '+one:'')+'.\n'+who};
+ if(k==='bl'){const L=blLines(m.sites.flatMap(s=>s.devices));return {html:[sheetBL(m)],xl:[{name:'Bon de livraison',rows:[['N°','Désignation','Unité','Qté']].concat(L.map((l,i)=>[i+1,l.des,l.unit,l.qty]))}],name:'bl-'+base,text:'Bonjour, veuillez trouver ci-joint le bon de livraison.\n'+who}}
+ const f=finOf(m),c=finCalc(m);
+ return {html:[sheetFacture(m)],xl:[finSheet(m,false)],name:slug(f.doc)+'-'+(slug(f.num)||base),text:'Bonjour, veuillez trouver ci-joint la '+f.doc.toLowerCase()+(f.num?' n° '+f.num:'')+" d'un montant de "+money(c.ttc)+' DH TTC.\n'+who}}
+async function shareFile(blob,name,mime,text){
+ const file=new File([blob],name,{type:mime});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name,text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ dl(name,blob,mime);alert("Fichier téléchargé. Ouvrez WhatsApp et joignez-le (le partage direct n'est pas disponible sur cet appareil).");
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+const XL_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function shareUI(){
+ const b=docBundle();let ready=null;
+ const o=sheet(`<h2>Envoyer / partager</h2><div class="hint">Choisissez le format, puis WhatsApp dans la liste de partage.</div><div class="btns" id="shb"><button class="btn am blk" data-w="pdf">📄 PDF — préparer</button><button class="btn blk" data-w="xlsx">📊 Excel — partager</button><button class="btn gh blk" data-w="xlsxd">⬇ Télécharger l'Excel</button><button class="btn gh blk" data-close>Fermer</button></div><div class="hint" id="shm"></div>`);
+ const msg=t=>{o.querySelector('#shm').textContent=t};
+ o.addEventListener('click',async e=>{
+  if(e.target.closest('[data-close]')){o.remove();return}
+  const w=e.target.closest('[data-w]');if(!w)return;const k=w.dataset.w;
+  try{
+   if(k==='xlsx'||k==='xlsxd'){const blob=new Blob([xlsxBuild(b.xl)],{type:XL_MIME});
+    if(k==='xlsx')await shareFile(blob,b.name+'.xlsx',XL_MIME,b.text);else dl(b.name+'.xlsx',blob,XL_MIME);return}
+   if(k==='pdf'){msg('Préparation du PDF…');const bytes=await sheetsToPdf(b.html);ready=new Blob([bytes],{type:'application/pdf'});
+    o.querySelector('#shb').insertAdjacentHTML('afterbegin','<button class="btn am blk" data-w="pdfgo">📤 Partager le PDF maintenant</button><button class="btn gh blk" data-w="pdfd">⬇ Télécharger le PDF</button>');
+    w.remove();msg('PDF prêt.');return}
+   if(k==='pdfgo'&&ready){await shareFile(ready,b.name+'.pdf','application/pdf',b.text);return}
+   if(k==='pdfd'&&ready){dl(b.name+'.pdf',ready,'application/pdf');return}
+  }catch(err){msg("Impossible de générer le fichier sur cet appareil. Utilisez « Imprimer / PDF » puis « Enregistrer au format PDF ».")}})}
+
+/* ================= Scanner de N° de série ================= */
+async function scanSerial(cb){
+ const o=sheet(`<h2>Scanner le N° de série</h2><video id="sv" playsinline muted style="width:100%;border-radius:12px;background:#000;max-height:46vh"></video><div class="hint" id="sm">Visez le code-barres ou le QR code de l'étiquette.</div>
+  <div class="btns"><label class="btn gh blk" style="text-align:center;display:block">📷 Photo de l'étiquette<input type="file" accept="image/*" capture="environment" id="sf" hidden></label><button class="btn gh blk" data-close>Annuler</button></div>`);
+ const say=t=>{const e=o.querySelector('#sm');if(e)e.textContent=t};
+ let stream=null,stop=false;const done=v=>{stop=true;if(stream)stream.getTracks().forEach(t=>t.stop());o.remove();cb(String(v).trim())};
+ o.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===o){stop=true;if(stream)stream.getTracks().forEach(t=>t.stop());o.remove()}});
+ if(!('BarcodeDetector' in window)){say("Ce navigateur ne sait pas lire les codes-barres (utilisez Chrome sur Android). Saisissez le numéro à la main.");o.querySelector('#sv').style.display='none';return}
+ let fm;try{fm=await BarcodeDetector.getSupportedFormats()}catch(e){fm=[]}
+ const det=new BarcodeDetector(fm.length?{formats:fm}:undefined);
+ o.querySelector('#sf').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;
+  try{const bm=await createImageBitmap(f);const r=await det.detect(bm);if(r.length)done(r[0].rawValue);else say("Aucun code détecté sur la photo. Réessayez plus près et bien net.")}catch(e){say('Lecture impossible.')}});
+ if(!window.isSecureContext||!navigator.mediaDevices){say("La caméra exige une adresse HTTPS (ex : GitHub Pages, Netlify). Utilisez « Photo de l'étiquette ».");return}
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=o.querySelector('#sv');v.srcObject=stream;await v.play();
+  const loop=async()=>{if(stop||!document.body.contains(o)){if(stream)stream.getTracks().forEach(t=>t.stop());return}
+   try{const r=await det.detect(v);if(r.length){done(r[0].rawValue);return}}catch(e){}setTimeout(loop,250)};loop()
+ }catch(e){say("Caméra non autorisée. Autorisez la caméra, ou utilisez « Photo de l'étiquette ».")}}
+
+/* ================= Recherche / historique ================= */
+const nz=x=>String(x||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+function allDevs(){const r=[];S.missions.forEach(m=>m.sites.forEach(s=>s.devices.forEach((d,i)=>r.push({m,s,d,i}))));return r}
+function devSummary(d,t){const L=[];
+ (t.acts||[]).forEach(a=>{if(d.a&&d.a[a.k]){const s=detStr(d,a);L.push('✔ '+a.label+(s?' : '+s:''))}});
+ (t.toggles||[]).forEach(g=>{if(d.t&&d.t[g.k])L.push('✔ '+g.label)});
+ (t.checks||[]).forEach(c=>{if(d.c&&d.c[c.k]==='ko')L.push('✗ '+c.label+' ('+(c.ko||'Anomalie')+')')});
+ (d.pieces||[]).forEach(p=>{if(p.n)L.push('🔩 '+p.n+(p.q&&+p.q!==1?' ×'+p.q:''))});
+ if(d.obs)L.push('📝 '+d.obs);return L}
+function searchV(){
+ return topbar('Recherche par N° de série','Historique complet de chaque appareil',true)+
+ `<div class="wrap noprint"><div class="inrow"><input id="sq" type="search" placeholder="N° de série, modèle, emplacement…" value="${esc(V.q||'')}" autocapitalize="characters"><button class="scanb" data-act="scan" data-t="sq" aria-label="Scanner">📷</button></div><div id="sres" style="margin-top:12px"></div></div>`}
+function renderSearch(){
+ const k=nz(V.q),box=$('sres');if(!box)return;
+ if(k.length<2){box.innerHTML='<div class="empty">Tapez ou scannez un N° de série<br>(2 caractères minimum).</div>';return}
+ const hits=allDevs().filter(x=>nz(x.d.serial).includes(k)||nz(x.d.model).includes(k)||nz(x.d.loc).includes(k));
+ if(!hits.length){box.innerHTML='<div class="empty">Aucun appareil trouvé.</div>';return}
+ const g=new Map();hits.forEach(x=>{const key=nz(x.d.serial)||('_'+x.d.id);if(!g.has(key))g.set(key,[]);g.get(key).push(x)});
+ box.innerHTML=[...g.values()].map(list=>{
+  list.sort((a,b)=>(b.s.date||'').localeCompare(a.s.date||''));
+  const f=list[0],t=tplOf(f.d.tpl);
+  return `<div class="card"><div class="n" style="font-weight:700">${t.ic||''} ${esc(t.name)} · ${esc(f.d.model||'—')}</div><div class="m hint" style="margin:2px 0 6px">N° de série : <b class="mono">${esc(f.d.serial||'—')}</b> · ${list.length} intervention${list.length>1?'s':''}</div>
+   ${list.map(x=>{const tt=tplOf(x.d.tpl),L=devSummary(x.d,tt);
+    return `<button class="tl" data-act="open-found" data-m="${esc(x.m.id)}" data-s="${esc(x.s.id)}" data-i="${x.i}"><div class="td"><b>${esc(fdate(x.s.date)||'Sans date')}</b> <small>${esc(x.s.name)} · ${esc(x.m.name)}</small></div>
+    <div class="tb">${L.length?L.map(l=>`<div>${esc(l)}</div>`).join(''):'<div class="hint">Aucune intervention notée.</div>'}</div></button>`}).join('')}</div>`}).join('')}
+function histH(d){
+ if(!d.serial)return '';const k=nz(d.serial);const n=allDevs().filter(x=>x.d!==d&&nz(x.d.serial)===k).length;
+ return n?`<div class="card hist"><b>🕘 ${n} intervention${n>1?'s':''} précédente${n>1?'s':''}</b> sur ce N° de série<button class="btn gh sm blk" style="margin-top:8px" data-act="hist">Voir l'historique</button></div>`:''}
+
+/* ================= Tableau de bord ================= */
+function barsH(items,fmt){const mx=Math.max(1,...items.map(i=>i[1]));return items.length?items.map(([l,v])=>`<div class="br"><span>${esc(l)}</span><div class="bb"><i style="width:${Math.round(v/mx*100)}%"></i></div><b>${fmt?fmt(v):v}</b></div>`).join(''):'<div class="hint">Aucune donnée.</div>'}
+function dashV(){
+ const per=V.per||'all',now=new Date();
+ const inPer=ds=>{if(per==='all')return true;if(!ds)return false;const d=new Date(ds+'T00:00:00'),days=(now-d)/864e5;
+  return per==='m'?(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()):per==='q'?(days<=92):(d.getFullYear()===now.getFullYear())};
+ const devs=allDevs().filter(x=>inPer(x.s.date)),ms=new Set(devs.map(x=>x.m.id));
+ let nAct=0,nAn=0;const byT=new Map(),byA=new Map(),byP=new Map();
+ devs.forEach(({d})=>{const t=tplOf(d.tpl);byT.set(t.name,(byT.get(t.name)||0)+1);if(anomalies(d)>0)nAn++;
+  (t.acts||[]).forEach(a=>{if(d.a&&d.a[a.k]){nAct++;byA.set(a.label,(byA.get(a.label)||0)+1)}});
+  (d.pieces||[]).forEach(p=>{if(p.n){const k=p.n.trim();byP.set(k,(byP.get(k)||0)+(+p.q||1))}})});
+ const mo=new Map();allDevs().forEach(({s,d})=>{if(s.date){const k=s.date.slice(0,7);mo.set(k,(mo.get(k)||0)+1)}});
+ const mon=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');mon.push([k.slice(5)+'/'+k.slice(2,4),mo.get(k)||0])}
+ const F={ttc:0,net:0,dep:0,n:0},catC={};
+ S.missions.forEach(m=>{const f=m.fin;if(!f||!f.lines||!f.lines.length)return;if(per!=='all'&&!inPer(f.date))return;const c=finCalc(m);F.ttc+=c.ttc;F.net+=c.net;F.dep+=c.dep;F.n++;Object.keys(c.catC).forEach(k=>catC[k]=(catC[k]||0)+c.catC[k])});
+ const top=(mp,n)=>[...mp.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n);
+ const chips=[['all','Tout'],['m','Ce mois'],['q','3 mois'],['y','Année']].map(p=>`<button class="chip ${per===p[0]?'on':''}" data-act="dash-per" data-p="${p[0]}">${p[1]}</button>`).join('');
+ return topbar('Tableau de bord','Vue d\'ensemble de votre activité',true)+
+ `<div class="wrap noprint"><div class="chips" style="margin-bottom:10px">${chips}</div>
+  <div class="stats"><div class="stat"><b>${devs.length}</b><span>Appareils traités</span></div><div class="stat"><b>${nAct}</b><span>Interventions réalisées</span></div>
+  <div class="stat"><b>${ms.size}</b><span>Missions actives</span></div><div class="stat"><b style="color:var(--ko)">${nAn}</b><span>Appareils avec anomalie</span></div></div>
+  ${F.n?`<div class="card"><h3>💰 Finances (${F.n} document${F.n>1?'s':''})</h3><div class="stats" style="margin-top:8px"><div class="stat"><b>${money(F.ttc)}</b><span>Facturé TTC (DH)</span></div><div class="stat"><b>${money(F.dep)}</b><span>Dépenses (DH)</span></div></div>
+   <div class="stat" style="margin-bottom:10px"><b style="color:${F.net-F.dep<0?'var(--ko)':'var(--ok)'}">${money(F.net-F.dep)} DH</b><span>Marge (net HT − dépenses)</span></div><h3>Dépenses par catégorie</h3>${barsH(top(new Map(Object.entries(catC).filter(x=>x[1]>0)),8),v=>money(v))}</div>`:''}
+  <div class="card"><h3>Appareils par mois</h3>${barsH(mon)}</div>
+  <div class="card"><h3>Par type d'appareil</h3>${barsH(top(byT,8))}</div>
+  <div class="card"><h3>Interventions les plus fréquentes</h3>${barsH(top(byA,8))}</div>
+  <div class="card"><h3>Pièces les plus utilisées</h3>${barsH(top(byP,6))}</div></div>`}
+
+/* ================= Actions supplémentaires ================= */
+Object.assign(ACT,{
+ 'go-search'(){go({name:'search',q:''})},
+ 'go-dash'(){go({name:'dash',per:'all'})},
+ 'dash-per'(el){V.per=el.dataset.p;render()},
+ hist(){go({name:'search',q:DV().serial||''})},
+ 'open-found'(el){go({name:'device',mid:el.dataset.m,sid:el.dataset.s,di:+el.dataset.i})},
+ scan(el){const t=el.dataset.t;scanSerial(v=>{if(t==='sq'){V.q=v;const i=$('sq');if(i)i.value=v;renderSearch()}else{setPath(t,v);save();render()}})},
+ fin(){go({name:'fin',mid:V.mid})},
+ 'fin-add'(el){const c=CATS.find(x=>x[0]===el.dataset.c)||CATS[7];finOf(M()).lines.push({id:uid(),cat:c[0],des:c[2]||'',q:1,pu:'',cout:'',fact:true});save();render();window.scrollTo(0,document.body.scrollHeight)},
+ 'fin-del'(el){finOf(M()).lines.splice(+el.dataset.i,1);save();render()},
+ 'fin-fact'(el){const l=finOf(M()).lines[+el.dataset.i];l.fact=l.fact===false;save();render()},
+ 'fin-import'(){const m=M(),f=finOf(m);const L=blLines(m.sites.flatMap(s=>s.devices));let n=0;
+  L.forEach(l=>{if(f.lines.some(x=>x.des===l.des))return;f.lines.push({id:uid(),cat:/^Fourniture/.test(l.des)?'Matériel':"Main d'œuvre",des:l.des,q:l.qty,pu:'',cout:'',fact:true});n++});
+  save();render();alert(n?n+' ligne(s) importée(s). Renseignez les prix unitaires.':'Rien de nouveau à importer.')},
+ 'fin-doc'(){go({name:'preview',mid:V.mid,kind:'facture',all:false})},
+ 'fin-xlsx'(){const m=M();dl('compte-'+slug(m.name)+'-'+today()+'.xlsx',xlsxBuild([finSheet(m,true)]),XL_MIME)},
+ xlsx(){exportXLSX(M())},
+ share(){shareUI()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='sq'&&V.name==='search'){V.q=e.target.value;renderSearch()}});
+
+
+/* ================= Démarrage ================= */
+load();render();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
